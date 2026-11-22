@@ -241,7 +241,7 @@ static void write_backtrace(int32_t signal)
 	void *array[BT_SIZE];
 	char timestr[STR_SIZE];
 
-	const char *error = "An error occurred within Dr. Robotnik's Ring Racers! Send this stack trace to someone who can help!\n";
+	const char *error = "An error occurred within Dr. Robotnik's Party Racers! Send this stack trace to someone who can help!\n";
 	const char *error2 = "(Or find crash-log.txt in your Ring Racers directory.)\n"; // Shown only to stderr.
 
 	fd = open(va("%s" PATHSEP "%s", srb2home, "crash-log.txt"), O_CREAT|O_APPEND|O_RDWR, S_IRUSR|S_IWUSR);
@@ -290,7 +290,7 @@ static void write_backtrace(int32_t signal)
 static void I_ShowErrorMessageBox(const char *messagefordevelopers, dboolean dumpmade)
 {
 	static char finalmessage[2048];
-	size_t firstimpressionsline = 3; // "Dr Robotnik's Ring Racers" has encountered...
+	size_t firstimpressionsline = 3; // "Dr Robotnik's Party Racers" has encountered...
 
 	if (M_CheckParm("-dedicated"))
 		return;
@@ -300,7 +300,7 @@ static void I_ShowErrorMessageBox(const char *messagefordevelopers, dboolean dum
 		sizeof(finalmessage),
 			"Hee Ho!\n"
 			"\n"
-			"\"Dr. Robotnik's Ring Racers\" has encountered an unrecoverable error and needs to close.\n"
+			"\"Dr. Robotnik's Party Racers\" has encountered an unrecoverable error and needs to close.\n"
 			"This is (usually) not your fault, but we encourage you to report it in the community. This should be done alongside your "
 			"%s"
 			"log file (%s).\n"
@@ -371,7 +371,7 @@ static void I_ShowErrorMessageBox(const char *messagefordevelopers, dboolean dum
 	// which should fail gracefully if it can't put a message box up
 	// on the target system
 	SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,
-		"Dr. Robotnik's Ring Racers " VERSIONSTRING " Error",
+		"Dr. Robotnik's Party Racers " VERSIONSTRING " Error",
 		finalmessage, NULL);
 
 	// Note that SDL_ShowSimpleMessageBox does *not* require SDL to be
@@ -1008,7 +1008,7 @@ static void I_StartupConsole(void)
 
 	if (gotConsole)
 	{
-		SetConsoleTitleA("Dr. Robotnik's Ring Racers Console");
+		SetConsoleTitleA("Dr. Robotnik's Party Racers Console");
 		consolevent = true;
 	}
 
@@ -1572,8 +1572,8 @@ void I_UpdateMumble(const mobj_t *mobj, const listener_t listener)
 		return;
 
 	if(mumble->uiVersion != 2) {
-		wcsncpy(mumble->name, L"Dr. Robotnik's Ring Racers " VERSIONSTRINGW, 256);
-		wcsncpy(mumble->description, L"Dr. Robotnik's Ring Racers with integrated Mumble Link support.", 2048);
+		wcsncpy(mumble->name, L"Dr. Robotnik's Party Racers " VERSIONSTRINGW, 256);
+		wcsncpy(mumble->description, L"Dr. Robotnik's Party Racers with integrated Mumble Link support.", 2048);
 		mumble->uiVersion = 2;
 	}
 	mumble->uiTick++;
@@ -1844,10 +1844,10 @@ int32_t I_StartupSystem(void)
 	I_OutputMsg("Linked with SDL version: %d.%d.%d\n",
 	 SDL_VERSIONNUM_MAJOR(SDLlinked), SDL_VERSIONNUM_MINOR(SDLlinked), SDL_VERSIONNUM_MICRO(SDLlinked));
 
-	SDL_SetHint(SDL_HINT_APP_NAME, "Dr. Robotnik's Ring Racers");
+	SDL_SetHint(SDL_HINT_APP_NAME, "Dr. Robotnik's Party Racers");
 
 	if (!SDL_Init(0))
-		I_Error("Dr. Robotnik's Ring Racers: SDL System Error: %s", SDL_GetError()); //Alam: Oh no....
+		I_Error("Dr. Robotnik's Party Racers: SDL System Error: %s", SDL_GetError()); //Alam: Oh no....
 #ifndef NOMUMBLE
 	I_SetupMumble();
 #endif
@@ -1979,7 +1979,7 @@ FUNCIERROR void ATTRNORETURN I_Error(const char *error, ...)
 			extern consvar_t cv_fuzz;
 			if (!M_CheckParm("-dedicated") && !(cv_fuzz.value))
 				SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,
-					"Dr. Robotnik's Ring Racers " VERSIONSTRING " Recursive Error",
+					"Dr. Robotnik's Party Racers " VERSIONSTRING " Recursive Error",
 					buffer, NULL);
 
 			W_Shutdown();

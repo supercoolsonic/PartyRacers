@@ -43,7 +43,7 @@ if("${CMAKE_SYSTEM_NAME}" MATCHES Darwin)
 	target_sources(SRB2SDL2 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/macosx/Srb2mac.icns")
 	set_target_properties(SRB2SDL2 PROPERTIES
 		MACOSX_BUNDLE_ICON_FILE "Srb2mac"
-		MACOSX_BUNDLE_BUNDLE_NAME "Dr. Robotnik's Ring Racers"
+		MACOSX_BUNDLE_BUNDLE_NAME "Dr. Robotnik's Party Racers"
 		MACOSX_BUNDLE_BUNDLE_VERSION ${SRB2_VERSION}
 
 		RESOURCE "${CMAKE_CURRENT_SOURCE_DIR}/macosx/Srb2mac.icns"

@@ -238,7 +238,7 @@ int main(int argc, char **argv)
 	try {
 
 	// startup SRB2
-	CONS_Printf("Setting up Dr. Robotnik's Ring Racers...\n");
+	CONS_Printf("Setting up Dr. Robotnik's Party Racers...\n");
 	D_SRB2Main();
 #ifdef LOGMESSAGES
 	if (!M_CheckParm("-nolog"))
