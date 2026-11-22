@@ -2384,6 +2384,7 @@ dboolean P_ZMovement(mobj_t *mo)
 		case MT_LITTLETUMBLEWEED:
 		case MT_EMERALD:
 		case MT_TOXOMISTER_POLE:
+		case MT_SWAPSTICKER:				//SCS ADD
 			if (!(mo->flags & MF_NOCLIPHEIGHT) && P_CheckDeathPitCollide(mo))
 			{
 				P_RemoveMobj(mo);
@@ -2394,6 +2395,65 @@ dboolean P_ZMovement(mobj_t *mo)
 			{
 				// Stop when hitting the floor
 				mo->momx = mo->momy = 0;
+				
+				if (!P_MobjWasRemoved(mo) && mo->type == MT_SWAPSTICKER && mo->target)						//SCS ADD START
+				{
+					mobj_t *hologram = P_SpawnMobj(mo->x, mo->y, mo->z, MT_SWAPHOLOGRAM);
+					
+					if (hologram)
+					{
+						mobj_t *floorsticker = P_SpawnMobj(hologram->x, hologram->y, hologram->z, MT_SWAPSTICKERFLOOR);
+						
+						if (floorsticker)
+						{
+							K_FlipFromObjectNoInterp(hologram, mo);
+							K_FlipFromObjectNoInterp(floorsticker, mo);
+							
+							if (mo->eflags & MFE_VERTICALFLIP)
+							{
+								hologram->eflags |= MFE_VERTICALFLIP;
+								floorsticker->eflags |= MFE_VERTICALFLIP;
+							}							
+							
+							hologram->renderflags |= RF_SLOPESPLAT | RF_NOSPLATBILLBOARD;
+							floorsticker->renderflags |= RF_SLOPESPLAT | RF_NOSPLATBILLBOARD;
+							
+							hologram->frame = FF_FLOORSPRITE;//|FF_ADD;
+							floorsticker->frame = FF_FLOORSPRITE;//|FF_ADD;
+							
+							hologram->height = 1;
+							floorsticker->height = 1;
+							
+							hologram->scale = mo->target->scale*2;
+							floorsticker->scale = mo->target->scale*2;
+							
+							hologram->destscale = hologram->scale;
+							floorsticker->destscale = hologram->scale;
+							
+							hologram->color = mo->target->color;
+							
+							hologram->momx = 0;
+							floorsticker->momx = 0;
+							hologram->momy = 0;
+							floorsticker->momy = 0;
+							hologram->momz = 0;
+							floorsticker->momz = 0;
+							
+							hologram->threshold = 10;
+							floorsticker->threshold = 10;
+							
+							P_SetTarget(&hologram->target, mo->target);
+							P_SetOrigin(hologram, hologram->x, hologram->y, hologram->z);
+							
+							hologram->tracer = floorsticker;
+							
+							S_StartSound(hologram, sfx_gshc1);	
+							S_StartSound(hologram, sfx_mbs56);
+						}
+					}
+					P_RemoveMobj(mo);
+					return false;
+				}																						//SCS ADD END
 			}
 			break;
 
@@ -7905,6 +7965,7 @@ static dboolean P_MobjRegularThink(mobj_t *mobj)
 				holoring->height = 1;
 				holoring->scale = mobj->scale;
 				holoring->destscale = holoring->scale;
+				S_StartSound(mobj, sfx_mbs5f);
 			}
 		}
 		mobj->angle -= (ANGLE_11hh/4);
@@ -15110,7 +15171,7 @@ static dboolean P_SetupSpawnedMapThing(mapthing_t *mthing, mobj_t *mobj)
 		{
 			mobj->threshold = P_RandomRange(PR_ITEM_SPAWNER, 1, NUMKARTITEMS - 1);
 			
-			if (!K_ItemEnabled(mobj->threshold))// || mobj->threshold == KITEM_PLAYERSWAP)		//No swaps or disabled items
+			if (!K_ItemEnabled(mobj->threshold) || mobj->threshold == KITEM_PLAYERSWAP)		//No swaps or disabled items
 				mobj->threshold = KITEM_SUPERRING;
 	
 			switch (mobj->threshold)

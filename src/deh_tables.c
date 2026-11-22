@@ -3285,7 +3285,9 @@ const char *const STATE_LIST[] = { // array length left dynamic for sanity testi
 	"S_EGGSLOTSPIKE",
 	
 	"S_SWAPHOLOGRAM",
-	"S_SWAPHOLORING",				//SCS ADD END
+	"S_SWAPSTICKERFLOOR",
+	"S_SWAPHOLORING",
+	"S_SWAPSTICKER",	//SCS ADD END
 };
 
 // RegEx to generate this from info.h: ^\tMT_([^,]+), --> \t"MT_\1",
@@ -4288,7 +4290,8 @@ const char *const MOBJTYPE_LIST[] = {  // array length left dynamic for sanity t
 
 	"MT_SWAPHOLOGRAM",
 	"MT_SWAPHOLOGRAM_RING",
-	"MT_SWAPSTICKER",		//SCS ADD END
+	"MT_SWAPSTICKER",
+	"MT_SWAPSTICKERFLOOR",	//SCS ADD END
 };
 
 const char *const MOBJFLAG_LIST[] = {

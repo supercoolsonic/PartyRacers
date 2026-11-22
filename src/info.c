@@ -916,6 +916,8 @@ char sprnames[NUMSPRITES + 1][5] =
 
 	"SWAP",
 	"RWAP",
+	"FWAP",
+	"STIC",
 	"IMOS"		//SCS ADD END
 };
 
@@ -3993,8 +3995,10 @@ state_t states[NUMSTATES] =
 		
 	{SPR_DEBT, 7|FF_FULLBRIGHT, 1, {NULL}, 0, 0, S_EGGSLOTSPIKE}, // S_EGGSLOTSPIKE
 	
-	{SPR_SWAP, FF_FULLBRIGHT|FF_TRANS50, -1, {NULL}, 5, 2, S_SWAPHOLOGRAM}, // S_SWAPHOLOGRAM
-	{SPR_RWAP, FF_FULLBRIGHT|FF_TRANS50, -1, {NULL}, 5, 2, S_SWAPHOLORING}, // S_SWAPHOLORING						//SCS ADD END
+	{SPR_SWAP, FF_FULLBRIGHT|FF_TRANS50, -1, {NULL}, 0, 0, S_SWAPHOLOGRAM}, // S_SWAPHOLOGRAM
+	{SPR_FWAP, FF_FULLBRIGHT, 		-1, {NULL}, 0, 0, S_SWAPSTICKERFLOOR}, // S_SWAPSTICKERFLOOR
+	{SPR_RWAP, FF_FULLBRIGHT|FF_TRANS50, -1, {NULL}, 0, 0, S_SWAPHOLORING}, // S_SWAPHOLORING						
+	{SPR_STIC, FF_FULLBRIGHT|FF_ANIMATE, -1, {NULL}, 3, 2, S_SWAPSTICKER},	// S_SWAPSTICKER					//SCS ADD END
 	
 };
 
@@ -24750,7 +24754,7 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 		100,					// mass
 		0,						// damage
 		sfx_None,				// activesound
-		MF_NOBLOCKMAP|MF_DONTENCOREMAP||MF_NOSQUISH, // flags
+		MF_NOBLOCKMAP|MF_DONTENCOREMAP|MF_NOSQUISH, // flags
 		S_NULL					// raisestate
 	},
 	
@@ -24783,7 +24787,7 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 	
 	{           // MT_SWAPSTICKER
 		-1,						// doomednum
-		S_SLICERCLAW,		// spawnstate
+		S_SWAPSTICKER,		// spawnstate
 		1000,					// spawnhealth
 		S_NULL,					// seestate
 		sfx_None,				// seesound
@@ -24804,7 +24808,35 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 		100,					// mass
 		0,						// damage
 		sfx_None,				// activesound
-		MF_NOBLOCKMAP|MF_MISSILE|MF_DONTENCOREMAP|MF_APPLYTERRAIN|MF_SLOPE|MF_DONTPUNT|MF_NOGRAVITY, // flags
+		//MF_NOBLOCKMAP|MF_MISSILE|MF_DONTENCOREMAP|MF_APPLYTERRAIN|MF_SLOPE|MF_DONTPUNT,//|MF_NOGRAVITY, // flags
+		MF_SHOOTABLE|MF_DONTENCOREMAP, //flags
+		S_NULL					// raisestate
+	},
+	
+	{           // MT_SWAPSTICKERFLOOR
+		-1,						// doomednum
+		S_SWAPSTICKERFLOOR,		// spawnstate
+		1000,					// spawnhealth
+		S_NULL,					// seestate
+		sfx_None,				// seesound
+		8,						// reactiontime
+		sfx_None,				// attacksound
+		S_NULL,					// painstate
+		0,						// painchance
+		sfx_None,				// painsound
+		S_NULL,					// meleestate
+		S_NULL,					// missilestate
+		S_NULL,					// deathstate
+		S_NULL,					// xdeathstate
+		sfx_None,				// deathsound
+		3,						// speed
+		3*FRACUNIT,				// radius
+		3*FRACUNIT,				// height
+		-1,						// display offset
+		100,					// mass
+		0,						// damage
+		sfx_None,				// activesound
+		MF_NOBLOCKMAP|MF_NOCLIP|MF_NOCLIPHEIGHT|MF_NOGRAVITY|MF_DONTENCOREMAP|MF_NOSQUISH, // flags
 		S_NULL					// raisestate
 	},
 };

@@ -18678,13 +18678,13 @@ void K_MoveKartPlayer(player_t *player, dboolean onground)
 								}
 							}
 							break;
-						/*case KITEM_PLAYERSWAP:
+						case KITEM_PLAYERSWAP:
 							if (ATTACK_IS_DOWN && !HOLDING_ITEM && NO_HYUDORO)
 							{
-								if (!(gametyperules & GTR_SPHERES))
-									K_AwardPlayerRings(player, 5, true);	//How did you get this
-								else
-								{
+								//if (!(gametyperules & GTR_SPHERES))
+								//	K_AwardPlayerRings(player, 5, true);	//How did you get this
+								//else
+								//{
 									K_SetItemOut(player); // need this to set itemscale
 									
 									if (player->throwdir < 1)
@@ -18693,12 +18693,45 @@ void K_MoveKartPlayer(player_t *player, dboolean onground)
 										
 										if (swapper)
 										{
-											swapper->renderflags |= RF_SLOPESPLAT | RF_NOSPLATBILLBOARD;
-											swapper->frame = FF_FLOORSPRITE;//|FF_ADD;
-											swapper->height = 1;
-											swapper->scale = player->mo->scale*2;
-											swapper->destscale = swapper->scale;
-											swapper->color = player->mo->color;
+											mobj_t *floorsticker = P_SpawnMobj(swapper->x, swapper->y, swapper->z, MT_SWAPSTICKERFLOOR);
+											
+											if (floorsticker)
+											{
+												K_FlipFromObjectNoInterp(floorsticker, swapper);
+												
+												if (swapper->eflags & MFE_VERTICALFLIP)
+													floorsticker->eflags |= MFE_VERTICALFLIP;
+												
+												swapper->renderflags |= RF_SLOPESPLAT | RF_NOSPLATBILLBOARD;
+												floorsticker->renderflags |= RF_SLOPESPLAT | RF_NOSPLATBILLBOARD;
+												
+												swapper->frame = FF_FLOORSPRITE;//|FF_ADD;
+												floorsticker->frame = FF_FLOORSPRITE;//|FF_ADD;
+												
+												swapper->height = 1;
+												floorsticker->height = 1;
+												
+												swapper->scale = player->mo->scale*2;
+												floorsticker->scale = player->mo->scale*2;
+												
+												swapper->destscale = swapper->scale;
+												floorsticker->destscale = swapper->scale;
+												
+												swapper->color = player->mo->color;
+												
+												swapper->momx = 0;
+												floorsticker->momx = 0;
+												swapper->momy = 0;
+												floorsticker->momy = 0;
+												swapper->momz = 0;
+												floorsticker->momz = 0;
+												
+												swapper->tracer = floorsticker;
+												
+												S_StartSound(swapper, sfx_gshc1);
+												S_StartSound(swapper, sfx_mbs56);
+
+											}
 										}
 									}
 									else
@@ -18707,12 +18740,14 @@ void K_MoveKartPlayer(player_t *player, dboolean onground)
 										
 										if (sticker)
 										{
-											; //maybe I'll put stuff here, I dunno lol
+											sticker->momx /= 2;
+											sticker->momy /= 2;
+											sticker->momz /= 3;
 										}										
 									}
 
 									K_UnsetItemOut(player);
-								}
+								//}
 
 								K_AdjustPlayerItemAmount(player, -1);
 								K_PlayAttackTaunt(player->mo);
@@ -18721,7 +18756,7 @@ void K_MoveKartPlayer(player_t *player, dboolean onground)
 								//S_StartSound(player, sfx_mycwin);
 								//S_StartSound(player->mo, SUPERJACKPOT_SOUND);
 							}
-							break;*/
+							break;
 						case KITEM_SAD:
 							if (ATTACK_IS_DOWN && !HOLDING_ITEM && NO_HYUDORO
 								&& !player->sadtimer)
@@ -20334,9 +20369,9 @@ static dboolean K_PickUp(player_t *player, mobj_t *picked)
 		case MT_SLICERCLAW:
 			type = KITEM_SLICER;
 			break;
-		/*case MT_SWAPSTICKER:
+		case MT_SWAPSTICKER:
 			type = KITEM_PLAYERSWAP;
-			break;*/					//SCS ADD END
+			break;					//SCS ADD END
 		default:
 			type = KITEM_SAD;
 			break;

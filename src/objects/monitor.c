@@ -578,7 +578,7 @@ Obj_MonitorPartThink (mobj_t *part)
 	switch (statenum)
 	{
 		case S_MONITOR_SCREEN1A:
-			if (monitor != NULL && monitor->tracer != NULL && part_type(part) != S_MONITOR_SCREEN5A)	//SCS ADD START
+			if (monitor != NULL && monitor_swapowner(monitor) != NULL && part_type(part) != S_MONITOR_SCREEN5A)	//SCS ADD START
 			{
 				part_type(part) = S_MONITOR_SCREEN5A;
 				part->sprite = SPR_IMOS; 
@@ -714,10 +714,11 @@ Obj_MonitorOnDeath
 	uint32_t sharedseed = restore_item_rng(
 			monitor_rngseed(monitor));
 			
-	if (monitor != NULL && monitor->tracer != NULL)	//SCS ADD - player swap item
+	if (monitor != NULL && monitor_swapowner(monitor) != NULL && monitor_swapowner(monitor) != source)	//SCS ADD - player swap item
 	{
-		DoPlayerPositionSwap(source, monitor->tracer);
-		source = monitor->tracer;
+		//CONS_Printf("Monitor broken - we swappin!\n");
+		DoPlayerPositionSwap(source, monitor_swapowner(monitor));
+		source = monitor_swapowner(monitor);						//SCS - the player who swapified the monitor gets the items and emerald!
 	}
 
 	for (i = 0; i < itemcount; ++i)
