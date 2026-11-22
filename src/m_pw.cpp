@@ -673,12 +673,12 @@ void f_keys()
 		gamedata->chaokeys += givekeys;
 		gamedata->chaokeytutorial = true;
 
-		M_StartMessage("Dr. Robotnik's Ring Racers - Deluxe Edition", va("Claimed %d Chao Keys!", givekeys), NULL, MM_NOTHING, NULL, NULL);
+		M_StartMessage("Dr. Robotnik's Party Racers - Deluxe Edition", va("Claimed %d Chao Keys!", givekeys), NULL, MM_NOTHING, NULL, NULL);
 		G_SaveGameData();
 	}
 	else
 	{
-		M_StartMessage("Dr. Robotnik's Ring Racers - Deluxe Edition", "You have the maximum number of Chao Keys!", NULL, MM_NOTHING, NULL, NULL);
+		M_StartMessage("Dr. Robotnik's Party Racers - Deluxe Edition", "You have the maximum number of Chao Keys!", NULL, MM_NOTHING, NULL, NULL);
 	}
 }
 

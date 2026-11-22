@@ -631,7 +631,7 @@ static void F_DisclaimerDrawScene(void)
 		{
 			// Megamix disclaimer. ~toast 220324
 
-			const char *sillystring = "Dr. Robotnik's Ring Racers";
+			const char *sillystring = "Dr. Robotnik's Ring Racers (Party Racers)";
 			const int32_t sillywidth = V_MenuStringWidth(sillystring, 0) + 12;
 			int32_t sillyx = -((int32_t)timetonext % sillywidth);
 

@@ -1458,7 +1458,7 @@ static bool Impl_CreateWindow(bool fullscreen)
 	flags |= SDL_WINDOW_OPENGL;
 
 	// Create a window
-	window = SDL_CreateWindow("Dr. Robotnik's Ring Racers " VERSIONSTRING,
+	window = SDL_CreateWindow("Dr. Robotnik's Party Racers " VERSIONSTRING,
 			realwidth, realheight, flags);
 
 	if (window == NULL)
