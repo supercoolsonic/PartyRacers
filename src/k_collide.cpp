@@ -734,9 +734,6 @@ dboolean K_IcedusSolfireCollide(mobj_t *t1, mobj_t *t2)			//SCS ADD
 
 	if (t1->health <= 0 || t2->health <= 0)
 		return true;
-	
-	if (t2->type == MT_INSTAWHIP)
-		CONS_Printf("We know we touched the whip!\n");
 
 PickUp:
 	if (K_TryPickMeUp(t1, t2, false))
