@@ -543,9 +543,6 @@ void M_HandlePowerupToggles(int32_t choice)	//SCS ADD
 			S_StartSound(NULL, sfx_s1ba);
 		}
 		CV_AddValue(&cv_battlepowerups[itemOn], 1);
-			
-		CONS_Printf("We have toggled %d\n", itemOn);
-		CONS_Printf("The value of this item is now %d\n", &cv_battlepowerups[itemOn].value);
 		// KartItem_OnChange will toggle thunderdome and play sound
 	}
 
