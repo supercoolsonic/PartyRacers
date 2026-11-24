@@ -50,6 +50,7 @@ void K_ObjectTracking(trackingResult_t *result, const vector3_t *point, dboolean
 tic_t K_TranslateTimer(tic_t drawtime, uint8_t mode, int32_t *return_jitter);
 
 const char *K_GetItemPatch(uint8_t item, dboolean tiny);
+const char *K_GetPowerupPatch(uint8_t item, dboolean tiny);	//SCS ADD
 void K_LoadKartHUDGraphics(void);
 void K_drawKartHUD(void);
 void K_drawKartFreePlay(void);

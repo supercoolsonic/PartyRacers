@@ -70,6 +70,7 @@ extern consvar_t cv_spectatorreentry, cv_duelspectatorreentry, cv_antigrief;
 
 // SRB2kart items
 extern consvar_t cv_items[NUMKARTRESULTS-1];
+extern consvar_t cv_battlepowerups[6];				//SCS ADD
 
 extern consvar_t cv_kartspeed;
 extern consvar_t cv_kartbumpers;
@@ -85,7 +86,10 @@ extern consvar_t cv_toggle_multi_signposts_net;
 extern consvar_t cv_toggle_colorized_signposts_net;
 extern consvar_t cv_toggle_scaling_signposts_net;
 extern consvar_t cv_toggle_ribbon_signposts_net;
-extern consvar_t cv_toggle_sparkling_signposts_net;				//SCS ADD END
+extern consvar_t cv_toggle_sparkling_signposts_net;
+extern consvar_t cv_toggle_combatufo_net;
+extern consvar_t cv_toggle_battleemeralds_net;
+extern consvar_t cv_toggle_combatspawntime_net;					//SCS ADD END
 extern consvar_t cv_toggle_randomcapsules_net;
 extern consvar_t cv_itemcapsulerespawntime_net;
 extern consvar_t cv_thunderdome;

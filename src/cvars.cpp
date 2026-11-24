@@ -1056,7 +1056,17 @@ consvar_t cv_items[] = {
 	UnsavedNetVar("triplesol",			"On").on_off().onchange_noinit(KartItem_OnChange),
 	UnsavedNetVar("quadsol",			"On").on_off().onchange_noinit(KartItem_OnChange),
 	UnsavedNetVar("ringcapbonus",		"On").on_off().onchange_noinit(KartItem_OnChange),
-	UnsavedNetVar("playerswap",			"On").on_off().onchange_noinit(KartItem_OnChange),	//SCS ADD END
+	UnsavedNetVar("playerswap",			"On").on_off().onchange_noinit(KartItem_OnChange),
+};
+
+
+consvar_t cv_battlepowerups[] = {
+	UnsavedNetVar("battle_superpower",			"On").on_off(),
+	UnsavedNetVar("battle_megabarrier",			"On").on_off(),
+	UnsavedNetVar("battle_bumpers",				"On").on_off(),
+	UnsavedNetVar("battle_badge",				"On").on_off(),
+	UnsavedNetVar("battle_superflicky",			"On").on_off(),
+	UnsavedNetVar("battle_points",				"On").on_off(),									//SCS ADD END
 };
 
 consvar_t cv_kartbot = UnsavedNetVar("bots", "Off").values({
@@ -1084,7 +1094,7 @@ consvar_t cv_karteliminatelast = NetVar("eliminatelast", "Yes").yes_no().onchang
 consvar_t cv_toggle_checkpointitemnum_net = UnsavedNetVar("numcheckpointsforitemboxesonline", "1").min_max(0, 99);	//SCS ADD START
 consvar_t cv_toggle_randomcapsules_net = UnsavedNetVar("randomizeitemcapsules", "No").yes_no();
 consvar_t cv_itemcapsulerespawntime_net = UnsavedNetVar("netcaspulerespawn", "40").min_max(0, 99);
-consvar_t cv_toggle_multi_signposts_net = Player("netsignpostnumtoggle", "1st").values({
+consvar_t cv_toggle_multi_signposts_net = UnsavedNetVar("netsignpostnumtoggle", "1st").values({
 	{1, "1st"},
 	{2, "2nd"}, 
 	{3, "3rd"}, 
@@ -1094,10 +1104,14 @@ consvar_t cv_toggle_multi_signposts_net = Player("netsignpostnumtoggle", "1st").
 	{7, "7th"}, 
 	{8, "8th"}
 }).radio();
-consvar_t cv_toggle_colorized_signposts_net = Player("netsignpostcolorizetoggle", "No").yes_no();
-consvar_t cv_toggle_scaling_signposts_net = Player("netsignpostscalingtoggle", "Yes").yes_no();
-consvar_t cv_toggle_ribbon_signposts_net = Player("netsignpostribbontoggle", "Yes").yes_no();
-consvar_t cv_toggle_sparkling_signposts_net = Player("netsignpostsparkletoggle", "Yes").yes_no();			//SCS AND END
+consvar_t cv_toggle_colorized_signposts_net = UnsavedNetVar("netsignpostcolorizetoggle", "No").yes_no();
+consvar_t cv_toggle_scaling_signposts_net = UnsavedNetVar("netsignpostscalingtoggle", "Yes").yes_no();
+consvar_t cv_toggle_ribbon_signposts_net = UnsavedNetVar("netsignpostribbontoggle", "Yes").yes_no();
+consvar_t cv_toggle_sparkling_signposts_net = UnsavedNetVar("netsignpostsparkletoggle", "Yes").yes_no();
+
+consvar_t cv_toggle_combatufo_net = UnsavedNetVar("nettogglecombatufo", "Yes").yes_no();
+consvar_t cv_toggle_battleemeralds_net = UnsavedNetVar("nettoggleemeralds", "Yes").yes_no();
+consvar_t cv_toggle_combatspawntime_net = UnsavedNetVar("nettogglecombatspawntime", "15").min_max(0, 99);			//SCS AND END
 
 void KartEncore_OnChange(void);
 consvar_t cv_kartencore = UnsavedNetVar("encore", "Auto").values({{-1, "Auto"}, {0, "Off"}, {1, "On"}}).onchange_noinit(KartEncore_OnChange);

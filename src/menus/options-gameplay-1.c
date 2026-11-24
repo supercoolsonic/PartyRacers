@@ -130,7 +130,22 @@ menuitem_t OPTIONS_PartyGameplay[] =								//SCS ADD START
 		NULL, {.cvar = &cv_toggle_ribbon_signposts_net}, 0, 0}, 
 		
 	{IT_STRING | IT_CVAR, "Sign Sparkles", "Should 1st place's signpost sparkle if the player achieved perfect EXP during the race?",
-		NULL, {.cvar = &cv_toggle_sparkling_signposts_net}, 0, 0},																					
+		NULL, {.cvar = &cv_toggle_sparkling_signposts_net}, 0, 0},
+		
+	{IT_HEADER, "Extra Battle Options", NULL,
+		NULL, {NULL}, 0, 0},
+		
+	{IT_STRING | IT_CVAR, "Toggle Combat UFU", "Should the Combat UFO spawn at all during Battle?",
+		NULL, {.cvar = &cv_toggle_combatufo_net}, 0, 0},  
+		
+	{IT_STRING | IT_CVAR, "Toggle Emeralds", "Should the chaos emeralds appear during Battle?",
+		NULL, {.cvar = &cv_toggle_battleemeralds_net}, 0, 0},  
+		
+	{IT_STRING | IT_CVAR, "Combat UFO Spawn Time", "How much time needs to pass before a new Combat UFO spawns once one is destroyed.",
+		NULL, {.cvar = &cv_toggle_combatspawntime_net}, 0, 0},
+
+	{IT_STRING | IT_SUBMENU, "Battle Powerup Toggles", "Change which powerups can appear from Combat UFOs.",
+		NULL, {.submenu = &OPTIONS_GameplayPowerupsDef}, 0, 0},		
 		
 };
 

@@ -163,6 +163,21 @@ menuitem_t OPTIONS_GameplayItems_Party[] =		//SCS ADD
 	
 };
 
+menuitem_t OPTIONS_GameplayPowerups[] =		//SCS ADD
+{
+		// Mostly handled by the drawing function.
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Super Power",			NULL, {.routine = M_HandlePowerupToggles}, POWERUP_SMONITOR, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Mega Barrier",			NULL, {.routine = M_HandlePowerupToggles}, POWERUP_BARRIER, 0},
+	
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Bumper Restock",		NULL, {.routine = M_HandlePowerupToggles}, POWERUP_BUMPER, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Rhythm Badge",			NULL, {.routine = M_HandlePowerupToggles}, POWERUP_BADGE, 0},
+	
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Super Flicky",			NULL, {.routine = M_HandlePowerupToggles}, POWERUP_SUPERFLICKY, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Bonus",					NULL, {.routine = M_HandlePowerupToggles}, POWERUP_POINTS, 0},
+
+	//{IT_KEYHANDLER | IT_NOTHING, NULL, "Magician Hand?",		NULL, {.routine = M_HandlePowerupToggles}, KITEM_BOGOSPRING, 0},
+	
+};
 
 static void init_routine(void)
 {
@@ -222,6 +237,24 @@ menu_t OPTIONS_GameplayItemsDef_Party = {							//SCS ADD
 	NULL,
 };
 
+menu_t OPTIONS_GameplayPowerupsDef = {							//SCS ADD
+	sizeof (OPTIONS_GameplayPowerups) / sizeof (menuitem_t),
+	&OPTIONS_GameplayDef,
+	0,
+	OPTIONS_GameplayPowerups,
+	14, 32,
+	SKINCOLOR_SCARLET, 0,
+	MBF_DRAWBGWHILEPLAYING,
+	NULL,
+	2, 5,
+	M_DrawPowerupToggles,
+	M_DrawOptionsCogs,
+	M_OptionsTick,
+	NULL,
+	NULL,
+	NULL,
+};
+
 dboolean M_AnyItemsEnabled(void);
 dboolean M_AnyItemsEnabled(void)
 {
@@ -229,6 +262,18 @@ dboolean M_AnyItemsEnabled(void)
 	for (i = 0; i < NUMKARTRESULTS-1; i++)
 	{
 		if (cv_items[i].value)
+			return true;
+	}
+	return false;
+}
+
+dboolean M_AnyPowerupsEnabled(void);
+dboolean M_AnyPowerupsEnabled(void)
+{
+	int32_t i;
+	for (i = 0; i < 6; i++)
+	{
+		if (cv_battlepowerups[i].value)
 			return true;
 	}
 	return false;
@@ -398,6 +443,122 @@ void M_HandleItemToggles(int32_t choice)
 		
 		if (currentMenu->prevMenu)
 			M_SetupNextMenu(currentMenu->prevMenu, false);
+		else
+			M_ClearMenus(true);
+	}
+}
+
+void M_HandlePowerupToggles(int32_t choice)	//SCS ADD
+{
+	const int32_t width = 6, height = 1;
+	int32_t column = itemOn/height, row = itemOn%height;
+	int16_t next;
+	uint8_t i;
+	dboolean exitmenu = false;
+	const uint8_t pid = 0;
+
+	(void) choice;
+
+	if (M_MenuExtraPressed(pid))
+	{
+		const dboolean check = !M_AnyPowerupsEnabled();
+		for (i = 0; i < 6; i++)
+		{
+			if (cv_battlepowerups[i].value != check)
+				CV_SetValue(&cv_battlepowerups[i], check);
+		}
+		// KartItem_OnChange will toggle thunderdome and play sound
+		
+		CONS_Printf("Extra Button Pressed!\n");
+
+		M_SetMenuDelay(pid);
+	}
+
+	else if (menucmd[pid].dpad_lr > 0)
+	{
+		S_StartSound(NULL, sfx_s3k5b);
+		column++;
+		if (((column*height)+row) >= currentMenu->numitems)
+			column = 0;
+		next = min(((column*height)+row), currentMenu->numitems-1);
+		itemOn = next;
+
+		M_SetMenuDelay(pid);
+	}
+
+	else if (menucmd[pid].dpad_lr < 0)
+	{
+		S_StartSound(NULL, sfx_s3k5b);
+		column--;
+		if (column < 0)
+			column = width-1;
+		if (((column*height)+row) >= currentMenu->numitems)
+			column--;
+		next = max(((column*height)+row), 0);
+		if (next >= currentMenu->numitems)
+			next = currentMenu->numitems-1;
+		itemOn = next;
+
+		M_SetMenuDelay(pid);
+	}
+
+	else if (menucmd[pid].dpad_ud > 0)
+	{
+		S_StartSound(NULL, sfx_s3k5b);
+		row = (row+1) % height;
+		if (((column*height)+row) >= currentMenu->numitems)
+			row = 0;
+		next = min(((column*height)+row), currentMenu->numitems-1);
+		itemOn = next;
+
+		M_SetMenuDelay(pid);
+	}
+
+	else if (menucmd[pid].dpad_ud < 0)
+	{
+		S_StartSound(NULL, sfx_s3k5b);
+		row = (row-1) % height;
+		if (row < 0)
+			row = height-1;
+		if (((column*height)+row) >= currentMenu->numitems)
+			row--;
+		next = max(((column*height)+row), 0);
+		if (next >= currentMenu->numitems)
+			next = currentMenu->numitems-1;
+		itemOn = next;
+
+		M_SetMenuDelay(pid);
+	}
+
+	else if (M_MenuConfirmPressed(pid))
+	{
+		M_SetMenuDelay(pid);
+
+		if (currentMenu->menuitems[itemOn].mvar2)
+		{
+			S_StartSound(NULL, currentMenu->menuitems[itemOn].mvar2);
+		}
+		else
+		{
+			S_StartSound(NULL, sfx_s1ba);
+		}
+		CV_AddValue(&cv_battlepowerups[itemOn], 1);
+			
+		CONS_Printf("We have toggled %d\n", itemOn);
+		CONS_Printf("The value of this item is now %d\n", &cv_battlepowerups[itemOn].value);
+		// KartItem_OnChange will toggle thunderdome and play sound
+	}
+
+	else if (M_MenuBackPressed(pid))
+	{
+		M_SetMenuDelay(pid);
+		exitmenu = true;
+	}
+
+	if (exitmenu)
+	{
+		if (currentMenu->prevMenu)
+			M_SetupNextMenu(&OPTIONS_PartyGameplayDef, false);
 		else
 			M_ClearMenus(true);
 	}

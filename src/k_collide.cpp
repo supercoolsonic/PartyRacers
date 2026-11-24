@@ -530,7 +530,7 @@ dboolean K_LandMineCollide(mobj_t *t1, mobj_t *t2)
 				P_DamageMobj(t2, t1, t1->target, 1, DMG_TUMBLE);
 			else													//SCS ADD START
 			{
-				if (t1->reactiontime > 0)
+				if (t1->reactiontime > 0 && (gametyperules & GTR_CIRCUIT))	//stumble nerf only applies in race, since it needs to do damage in battle
 					P_DamageMobj(t2, t1, t1->target, 1, DMG_STUMBLE);
 				else
 					P_DamageMobj(t2, t1, t1->target, 1, DMG_EXPLODE);
@@ -734,13 +734,17 @@ dboolean K_IcedusSolfireCollide(mobj_t *t1, mobj_t *t2)			//SCS ADD
 
 	if (t1->health <= 0 || t2->health <= 0)
 		return true;
+	
+	if (t2->type == MT_INSTAWHIP)
+		CONS_Printf("We know we touched the whip!\n");
 
 PickUp:
 	if (K_TryPickMeUp(t1, t2, false))
 		return true;
 
 
-	if ((t1->type == MT_ICEDUSCRYSTAL || t1->type == MT_ICEDUSCRYSTAL_SHIELD || t1->type == MT_ICEDUSCRYSTAL_TRAP || t1->type == MT_ICEDUSCLOUD) && (t2->player || t2->type == MT_MONITOR))							//ICEDUS
+	if ((t1->type == MT_ICEDUSCRYSTAL || t1->type == MT_ICEDUSCRYSTAL_SHIELD || t1->type == MT_ICEDUSCRYSTAL_TRAP || t1->type == MT_ICEDUSCLOUD) && 					//ICEDUS
+	(t2->player || t2->type == MT_MONITOR || t2->type == MT_BATTLEUFO || t2->type == MT_CDUFO))
 	{
 		if (t2->player)
 		{
@@ -799,7 +803,8 @@ CloudFreeze:
 			P_KillMobj(t1, t2, t2, DMG_NORMAL);
 		
 	}
-	else if ((t1->type == MT_SOLFIRE || t1->type == MT_SOLFIRE_SHIELD || t1->type == MT_SOLFIRE_TRAP) && (t2->player || t2->type == MT_MONITOR))								//SOL
+	else if ((t1->type == MT_SOLFIRE || t1->type == MT_SOLFIRE_SHIELD || t1->type == MT_SOLFIRE_TRAP) && 																//SOL
+	(t2->player || t2->type == MT_MONITOR || t2->type == MT_BATTLEUFO || t2->type == MT_CDUFO))
 	{
 		if (t2->player)
 		{
@@ -810,7 +815,8 @@ CloudFreeze:
 			}
 		}
 		
-		if ((t1->target && t1->target != t2) || !t1->target)
+		//if ((t1->target && t1->target != t2) || !t1->target)		//The way this is set up means it cannot be picked up by the player that threw it if PickMeUp is disabled. This is normal, not a bug!
+		if (!K_TryPickMeUp(t1, t2, false) && t1->type != MT_SOLFIRE_TRAP)
 		{
 			SpawnSolDeathEffect(t2, t1);		
 				
@@ -857,7 +863,7 @@ dboolean K_SlicerClawCollide(mobj_t *t1, mobj_t *t2)			//SCS ADD
 	if (t1->extravalue1 > 0)	//timer to prevent stunlocks
 		return true;
 
-	if (t2->player || t2->type == MT_MONITOR)
+	if (t2->player || t2->type == MT_MONITOR || t2->type == MT_BATTLEUFO || t2->type == MT_CDUFO)
 	{
 		P_DamageMobj(t2, t1, t1->target, 1, DMG_NORMAL);
 		t1->extravalue1 = 10;	//reset damage timer
@@ -2154,6 +2160,15 @@ dboolean K_InstaWhipCollide(mobj_t *shield, mobj_t *victim)
 	}
 	else
 	{
+		if (victim->type == MT_SOLFIRE_TRAP)															//SCS ADD START
+		{
+			P_RemoveMobj(victim);
+			return false;
+		}
+		else if (victim->type == MT_SOLFIRE || victim->type == MT_ICEDUSCRYSTAL) //These two are special MISSILES that the MF_SHOOTABLE catch below won't get
+			return K_TryPickMeUp(attacker, victim, true);												//SCS ADD END
+
+		
 		if (victim->flags & MF_SHOOTABLE)
 		{
 			// Monitor hack. We can hit monitors once per instawhip, no multihit shredding!

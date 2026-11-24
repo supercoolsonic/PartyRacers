@@ -507,6 +507,9 @@ extern menu_t OPTIONS_GameplayDef;
 extern menuitem_t OPTIONS_PartyGameplay[];				//SCS ADD
 extern menu_t OPTIONS_PartyGameplayDef;					//SCS ADD
 
+extern menuitem_t OPTIONS_GameplayPowerups[];			//SCS ADD
+extern menu_t OPTIONS_GameplayPowerupsDef;				//SCS ADD
+
 extern menuitem_t OPTIONS_GameplayItems[];
 extern menuitem_t OPTIONS_GameplayItems_Party[];		//SCS ADD
 extern menu_t OPTIONS_GameplayItemsDef;
@@ -1184,6 +1187,7 @@ void M_ServerOptions(int32_t choice);
 void M_RefreshAdvancedVideoOptions(void);
 
 void M_HandleItemToggles(int32_t choice);	// For item toggling
+void M_HandlePowerupToggles(int32_t choice);									//SCS ADD
 void M_EraseData(int32_t choice);	// For data erasing
 void M_CheckProfileData(int32_t choice);	// check if we have profiles.
 void M_ColorProfileDefault(int32_t choice); // For the reset button in the color profile menu.
@@ -1424,6 +1428,7 @@ void M_DrawEditProfile(void);
 void M_DrawProfileControls(void);
 void M_DrawVideoModes(void);
 void M_DrawItemToggles(void);
+void M_DrawPowerupToggles(void); //SCS ADD
 void M_DrawProfileErase(void);
 extern tic_t shitsfree;
 

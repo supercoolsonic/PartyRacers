@@ -136,7 +136,7 @@ static uint32_t K_DynamicItemOddsRace[NUMKARTRESULTS-1][2] =
 	{20, 1}, // tripleorbinaut
 	{26, 5}, // quadorbinaut
 	{22, 4}, // dualjawz
-	{30, 5}, // triplegachabom
+	{27, 5}, // triplegachabom
 	{23, 2}, // decabanana						//SCS ADD START
 	{25, 2}, // dualafterburnerjawz
 	{22, 2}, // tripleicedus
@@ -283,7 +283,7 @@ static uint8_t K_KartLegacyBattleOdds[NUMKARTRESULTS-1][2] =
 	{ 0, 1 }, // Invincibility
 	{ 0, 0 }, // Banana
 	{ 0, 0 }, // Eggman Monitor
-	{ 2, 0 }, // Orbinaut
+	{ 3, 0 }, // Orbinaut
 	{ 3, 1 }, // Jawz
 	{ 2, 1 }, // Mine
 	{ 0, 0 }, // Land Mine
@@ -313,31 +313,31 @@ static uint8_t K_KartLegacyBattleOdds[NUMKARTRESULTS-1][2] =
 	{ 0, 0 }, // Normal Shield
 	{ 0, 0 }, // Mega Chopper
 	{ 0, 0 }, // Armageddon Shield
-	{ 3, 1 }, // Afterburner Jawz
+	{ 2, 1 }, // Afterburner Jawz
 	{ 3, 1 }, // Pressure Mine
-	{ 1, 1 }, // Chameleon Blaster
+	{ 0, 0 }, // Chameleon Blaster
 	{ 1, 1 }, // Egg Blaster
 	{ 0, 0 }, // Ring Gun
 	{ 0, 0 }, // Butler Hyudoro
 	{ 0, 0 }, // Octus
 	{ 0, 0 }, // Icedus
 	{ 2, 1 }, // Slicer
-	{ 4, 1 }, // Sol
+	{ 3, 1 }, // Sol
 	{ 0, 0 }, // Ring Cap Bonus
 	{ 3, 1 }, // Player Swap					//SCS ADD END
 	{ 0, 0 }, // Sneaker x2
 	{ 0, 1 }, // Sneaker x3
 	{ 0, 0 }, // Banana x3
 	{ 2, 0 }, // Orbinaut x3
-	{ 2, 1 }, // Orbinaut x4
+	{ 1, 1 }, // Orbinaut x4
 	{ 2, 1 }, // Jawz x2
 	{ 2, 0 }, // Gachabom x3
-	{ 2, 1 }, // Banana x10						//SCS ADD START
-	{ 2, 1 }, // Afterburner Jawz x2
+	{ 0, 0 }, // Banana x10						//SCS ADD START
+	{ 0, 0 }, // Afterburner Jawz x2
 	{ 0, 0 }, // Icedus x3
 	{ 0, 0 }, // Icedus x4
-	{ 3, 1 }, // Sol x3
-	{ 2, 0 }, // Sol x4							//SCS ADD END
+	{ 2, 1 }, // Sol x3
+	{ 1, 0 }, // Sol x4							//SCS ADD END
 };
 
 static kartitems_t K_KartItemReelSpecialEnd[] =
