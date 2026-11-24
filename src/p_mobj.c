@@ -15167,7 +15167,7 @@ static dboolean P_SetupSpawnedMapThing(mapthing_t *mthing, mobj_t *mobj)
 		// Parameter = extra items (x5 for rings)
 		mobj->movecount += mthing->thing_args[1];
 		
-		if (((!netgame && !(gametyperules & GTR_SPHERES) && !specialstageinfo.valid && cv_randomizeitemcapsules.value == 1)									 //SCS ADD START
+		if (!(gametyperules & GTR_SPHERES) && ((!netgame && !specialstageinfo.valid && cv_randomizeitemcapsules.value == 1)									 //SCS ADD START
 			|| (netgame && cv_toggle_randomcapsules_net.value == 1)) && mobj->threshold != KCAPSULE_RING && mobj->threshold != HYUCAPSULE_RING)
 		{
 			mobj->threshold = P_RandomRange(PR_ITEM_SPAWNER, 1, NUMKARTITEMS - 1);
