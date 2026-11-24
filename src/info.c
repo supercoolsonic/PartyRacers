@@ -24437,7 +24437,7 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 	{           // MT_ICEDUSCRYSTAL
 		-1,             // doomednum
 		S_ICEDUS1,    // spawnstate
-		7,              // spawnhealth
+		1,              // spawnhealth
 		S_NULL,         // seestate
 		sfx_tossed,     // seesound
 		8,              // reactiontime
@@ -24457,7 +24457,7 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 		100,            // mass
 		1,              // damage
 		sfx_s3k96,      // activesound
-		MF_NOBLOCKMAP|MF_MISSILE|MF_DONTENCOREMAP|MF_APPLYTERRAIN|MF_SLOPE|MF_DONTPUNT|MF_NOGRAVITY, // flags
+		MF_MISSILE|MF_DONTENCOREMAP|MF_APPLYTERRAIN|MF_SLOPE|MF_DONTPUNT|MF_NOGRAVITY|MF_SPECIAL, // flags
 		S_NULL          // raisestate
 	},
 
@@ -24572,7 +24572,7 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 	{           // MT_SOLFIRE
 		-1,             // doomednum
 		S_SOLFIRE1,    // spawnstate
-		7,              // spawnhealth
+		1,              // spawnhealth
 		S_NULL,         // seestate
 		sfx_tossed,     // seesound
 		8,              // reactiontime
@@ -24592,7 +24592,7 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 		100,            // mass
 		1,              // damage
 		sfx_s3k96,      // activesound
-		MF_NOBLOCKMAP|MF_MISSILE|MF_DONTENCOREMAP|MF_APPLYTERRAIN|MF_SLOPE|MF_DONTPUNT|MF_NOGRAVITY, // flags
+		MF_MISSILE|MF_DONTENCOREMAP|MF_APPLYTERRAIN|MF_SLOPE|MF_DONTPUNT|MF_NOGRAVITY|MF_SPECIAL, // flags
 		S_NULL          // raisestate
 	},
 

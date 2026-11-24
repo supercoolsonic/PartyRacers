@@ -32,6 +32,8 @@ using srb2::Mobj;
 using srb2::MobjList;
 
 extern "C" consvar_t cv_battleufotest;
+extern "C" consvar_t cv_toggle_combatspawntime_net;	//SCS ADD
+extern "C" consvar_t cv_battlepowerups[6];			//SCS ADD
 
 extern mobj_t* svg_battleUfoSpawners;
 
@@ -178,7 +180,39 @@ void Obj_BattleUFODeath(mobj_t *mobj, mobj_t *inflictor)
 {
 	UFO* ufo = static_cast<UFO*>(mobj);
 	const int8_t flip = P_MobjFlip(ufo);
-	const kartitems_t pwrup = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));
+	//const kartitems_t pwrup = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));
+	kartitems_t pwrup = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));				//SCS EDIT																					//SCS ADD START
+	uint8_t numtries = 1;
+	
+	/*if (!cv_battlepowerups[0].value)
+		CONS_Printf("Super Power: Deactivated\n");
+	if (!cv_battlepowerups[1].value)
+		CONS_Printf("Mega Barrier: Deactivated\n");
+	if (!cv_battlepowerups[2].value)
+		CONS_Printf("Bumper Restock: Deactivated\n");
+	if (!cv_battlepowerups[3].value)
+		CONS_Printf("Rhythm Badge: Deactivated\n");
+	if (!cv_battlepowerups[4].value)
+		CONS_Printf("Super Flicky: Deactivated\n");
+	if (!cv_battlepowerups[5].value)
+		CONS_Printf("Bonus: Deactivated\n");*/
+	
+
+	ReCheckPowerup:	
+	//CONS_Printf("Powerup value we got is %d\n", (pwrup - FIRSTPOWERUP));
+	
+	if (!cv_battlepowerups[pwrup - FIRSTPOWERUP].value && numtries < 100)	//It's not likely at all, but for a first draft of this, this is fine enough. It can TECHNICALLY override your toggles if it seriously fails to roll an active powerup 100 fucking times.
+	{																		//But if that happens, maybe you need to be prayin to God some more lmao
+		//CONS_Printf("We are not available, trying a reroll!\n");			//Or it can happen if you toggle off all powerups during a Battle (?), in which case whatever it rolls on the 100th try is what you get. ....Maybe, don't do that.
+		pwrup = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));
+		numtries++;
+		CONS_Printf("Num tries %d\n", numtries);
+		goto ReCheckPowerup;
+	}
+	else if (numtries >= 100)
+	{
+		CONS_Printf("RNG overpowers you...");	//Don't buy a lottery ticket today. Or do. Whatever.
+	}																													//SCS ADD END
 
 	ufo->momz = -(8*mapobjectscale)/2;
 
@@ -206,7 +240,7 @@ void Obj_BattleUFODeath(mobj_t *mobj, mobj_t *inflictor)
 	if (ufo->spawner())
 	{
 		g_battleufo.previousId = ufo->spawner()->id();
-		g_battleufo.due = leveltime + (cv_battleufotest.value ? 1 : BATTLE_UFO_TIME);
+		g_battleufo.due = leveltime + (cv_battleufotest.value ? 1 : cv_toggle_combatspawntime_net.value != 15 ? (cv_toggle_combatspawntime_net.value * TICRATE) : BATTLE_UFO_TIME);	//SCS EDIT - allow changing how long it takes a combat ufo to spawn
 	}
 }
 

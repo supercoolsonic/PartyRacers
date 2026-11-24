@@ -7748,8 +7748,14 @@ mobj_t *K_ThrowKartItemEx(player_t *player, dboolean missile, mobjtype_t mapthin
 	// Intentionally NOT player scale, that doesn't work.
 	PROJSPEED = FixedMul(PROJSPEED, mapobjectscale);
 	
-	if (mapthing == MT_PRESSUREMINE)	//SCS ADD - nerf the pressure ones a bit to make the land mine feel more special
-		PROJSPEED /= 3;
+	if (mapthing == MT_PRESSUREMINE)	//SCS ADD START - nerf the pressure ones a bit to make the land mine feel more special
+	{
+		if (gametyperules & GTR_CIRCUIT)
+			PROJSPEED /= 3;
+		else
+			PROJSPEED /= 2;
+		
+	}									//SCS ADD END
 
 	if (missile) // Shootables
 	{
@@ -18681,10 +18687,10 @@ void K_MoveKartPlayer(player_t *player, dboolean onground)
 						case KITEM_PLAYERSWAP:
 							if (ATTACK_IS_DOWN && !HOLDING_ITEM && NO_HYUDORO)
 							{
-								//if (!(gametyperules & GTR_SPHERES))
-								//	K_AwardPlayerRings(player, 5, true);	//How did you get this
-								//else
-								//{
+								if (!(gametyperules & GTR_SPHERES))
+									K_AwardPlayerRings(player, 5, true);	//How did you get this
+								else
+								{
 									K_SetItemOut(player); // need this to set itemscale
 									
 									if (player->throwdir < 1)
@@ -18747,14 +18753,11 @@ void K_MoveKartPlayer(player_t *player, dboolean onground)
 									}
 
 									K_UnsetItemOut(player);
-								//}
+								}
 
 								K_AdjustPlayerItemAmount(player, -1);
 								K_PlayAttackTaunt(player->mo);
 								player->botvars.itemconfirm = 0;
-								
-								//S_StartSound(player, sfx_mycwin);
-								//S_StartSound(player->mo, SUPERJACKPOT_SOUND);
 							}
 							break;
 						case KITEM_SAD:

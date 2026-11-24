@@ -447,6 +447,19 @@ static uint32_t CountEmeraldsSpawned(const mobj_t *mo)
 	}
 }
 
+dboolean IsAnyPowerupEnabled(void)	//SCS ADD
+{
+	uint8_t i;
+	
+	for (i = 0; i < 6; i++)
+	{
+		if (cv_battlepowerups[i].value)
+			return true;
+		
+	}
+	return false;
+}
+
 void K_RunPaperItemSpawners(void)
 {
 	const dboolean overtime = (battleovertime.enabled >= 10*TICRATE);
@@ -475,7 +488,7 @@ void K_RunPaperItemSpawners(void)
 		return;
 	}
 
-	if (leveltime == g_battleufo.due && overtime == false)
+	if (leveltime == g_battleufo.due && overtime == false && cv_toggle_combatufo_net.value && IsAnyPowerupEnabled())		//SCS EDIT - allow toggling Combat UFOs
 	{
 		Obj_SpawnBattleUFOFromSpawner();
 	}
@@ -532,7 +545,7 @@ void K_RunPaperItemSpawners(void)
 			}
 		}
 
-		if (firstUnspawnedEmerald != 0)
+		if (firstUnspawnedEmerald != 0 && cv_toggle_battleemeralds_net.value)		//SCS EDIT - toggle chaos emeralds
 		{
 			K_SpawnChaosEmerald(
 				battleovertime.x, battleovertime.y, battleovertime.z + (128 * mapobjectscale * flip),
@@ -980,8 +993,11 @@ void K_BattleInit(dboolean singleplayercontext)
 		battleprisons = true;
 	}
 
-	g_battleufo.due = starttime;
-	g_battleufo.previousId = Obj_RandomBattleUFOSpawnerID() - 1;
+	if (cv_toggle_combatufo_net.value)	//SCS ADD - allow toggling the combat ufo
+	{
+		g_battleufo.due = starttime;
+		g_battleufo.previousId = Obj_RandomBattleUFOSpawnerID() - 1;
+	}
 
 	g_emeraldWin = 0;
 }

@@ -6712,6 +6712,128 @@ void M_DrawItemToggles(void)
 	}
 }
 
+void M_DrawPowerupToggles(void)		//SCS ADD
+{
+	static uint8_t black[256];
+	memset(black, 16, 256);
+
+	const int32_t edges = 6;
+	const int32_t height = 1;
+	const int32_t spacing = 48;
+	const int32_t column = itemOn/height;
+	const int32_t row = itemOn%height;
+	int32_t leftdraw, rightdraw, totaldraw;
+	int32_t x, y = currentMenu->y;
+	int32_t onx = 0, ony = 0;
+	consvar_t *cv;
+	int32_t i;
+	patch_t *pat;
+
+	x = currentMenu->x
+		+ M_EaseWithTransition(Easing_Linear, 5 * 64);
+
+	M_DrawMenuTooltips();
+	M_DrawOptionsMovingButton();
+
+	// Find the available space around column
+	leftdraw = rightdraw = column;
+	totaldraw = 0;
+	for (i = 0; (totaldraw < edges*2 && i < edges*4); i++)
+	{
+		if (rightdraw+1 < (currentMenu->numitems/height)+1)
+		{
+			rightdraw++;
+			totaldraw++;
+		}
+		if (leftdraw-1 >= 0)
+		{
+			leftdraw--;
+			totaldraw++;
+		}
+	}
+
+	patch_t *isbg = W_CachePatchName("K_ISBG", PU_CACHE);
+	patch_t *isbgd = W_CachePatchName("K_ISBGD", PU_CACHE);
+	patch_t *ismul = W_CachePatchName("K_ISMUL", PU_CACHE);
+	patch_t *isstrk = W_CachePatchName("K_ISSTRK", PU_CACHE);
+	
+	y += spacing;
+
+	for (i = leftdraw; i <= rightdraw; i++)
+	{
+		int32_t j;
+
+		for (j = 0; j < height; j++)
+		{
+			const int32_t thisitem = (i*height)+j;
+
+			if (thisitem >= currentMenu->numitems)
+				break;
+
+			if (thisitem == itemOn)
+			{
+				onx = x;
+				ony = y;
+				y += spacing;
+				continue;
+			}
+
+			if (currentMenu->menuitems[thisitem].mvar1 == 0)
+			{
+				V_DrawScaledPatch(x, y, 0, isbgd);
+				y += spacing;
+				continue;
+			}
+
+			cv = &cv_battlepowerups[thisitem];
+
+			V_DrawScaledPatch(x, y, 0, cv->value ? isbg : isbgd);
+
+			pat = W_CachePatchName(K_GetPowerupPatch(currentMenu->menuitems[thisitem].mvar1, true), PU_CACHE);
+
+			V_DrawScaledPatch(x+24, y+31, 0, pat);
+
+			if (!cv->value)
+				V_DrawMappedPatch(x+24, y+31, V_MODULATE, pat, black);
+
+			if (!cv->value)
+				V_DrawScaledPatch(x, y, 0, isstrk);
+
+			y += spacing;
+		}
+
+		x += spacing;
+		y = currentMenu->y;
+		y += spacing;
+	}
+
+	{
+		if (currentMenu->menuitems[itemOn].mvar1 == 0)
+			V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName("K_ITBGD", PU_CACHE));
+		else
+		{
+			cv = &cv_battlepowerups[itemOn];
+
+			if (cv->value)
+				V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName("K_ITBG", PU_CACHE));
+			else
+				V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName("K_ITBGD", PU_CACHE));
+
+			pat = W_CachePatchName(K_GetPowerupPatch(currentMenu->menuitems[itemOn].mvar1, false), PU_CACHE);
+
+			V_DrawScaledPatch(onx-1+25, ony-2+42, 0, pat);
+
+			if (!cv->value)
+				V_DrawMappedPatch(onx-1+25, ony-2+42, V_MODULATE, pat, black);
+
+			if (!cv->value)
+			{
+				V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName("K_ITSTRK", PU_CACHE));
+			}
+		}
+	}
+}
+
 
 // EXTRAS:
 // Copypasted from options but separate either way in case we want it to look more unique later down the line.

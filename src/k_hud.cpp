@@ -1631,6 +1631,27 @@ const char *K_GetItemPatch(uint8_t item, dboolean tiny)
 	}
 }
 
+const char *K_GetPowerupPatch(uint8_t item, dboolean tiny)	//SCS ADD
+{
+	switch (item)
+	{
+		case POWERUP_SMONITOR:
+			return (tiny ? "PWRSALAR" : "PWRUALAR");
+		case POWERUP_BARRIER:
+			return (tiny ? "PWRSBLBR" : "PWRUBLBR");
+		case POWERUP_BUMPER:
+			return (tiny ? "PWRSCLCR" : "PWRUCLCR");
+		case POWERUP_BADGE:
+			return (tiny ? "PWRSDLDR" : "PWRUDLDR");
+		case POWERUP_SUPERFLICKY:
+			return (tiny ? "PWRSELER" : "PWRUELER");
+		case POWERUP_POINTS:
+			return (tiny ? "PWRSFLFR" : "PWRUFLFR");
+		default:
+			return (tiny ? "K_ISSAD" : "K_ITSAD");
+	}
+}
+
 static patch_t *K_GetItemPatch_RaceFaces(uint8_t item)	//SCS ADD
 {
 	switch (item)

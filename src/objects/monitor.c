@@ -513,7 +513,9 @@ Obj_SpawnMonitor
 	monitor->angle = P_Random(PR_DECORATION);
 
 	monitor_itemcount(monitor) = numItemTypes;
-	monitor_emerald(monitor) = emerald;
+	
+	if (cv_toggle_battleemeralds_net.value)					//SCS ADD - allow toggling battle mode emeralds
+		monitor_emerald(monitor) = emerald;
 
 	monitor->color = K_GetChaosEmeraldColor(emerald);
 
