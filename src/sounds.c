@@ -367,6 +367,24 @@ sfxinfo_t S_sfx[NUMSFX] =
   {"s1cd",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
   {"s1ce",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
   {"s1cf",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  
+  // Sonic 1 Proto sounds														//SCS ADD START
+  {"s0a1",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0a8",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0a9",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0b0",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0b1",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""}, 
+  {"s0b2",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0b3",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0ba",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0bf",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0c2",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0c3",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0c9",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0ca",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0d1",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0d2",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"s0d3",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},		//SCS ADD END
 
   // Sonic 2 sounds
   {"s220",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
@@ -450,6 +468,27 @@ sfxinfo_t S_sfx[NUMSFX] =
   {"s26e",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
   {"s26f",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
   {"s270",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  
+   // Sonic 2 Proto sounds														//SCS ADD START
+  {"cec0",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"ceef",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd0",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd1",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd2",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""}, 
+  {"swd3",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd4",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd5",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd6",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd7",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd8",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swd9",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swda",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swdb",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swdc",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swdd",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swde",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swdf",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},
+  {"swe0",   false,  64,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, ""},		//SCS ADD END
 
   // S3&K sounds
   {"s3k2b",   true, 120,  0, -1, NULL, 0,        -1,  -1, LUMPERROR, "Got Emerald"}, // Got Emerald!
