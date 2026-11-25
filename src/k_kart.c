@@ -20399,6 +20399,12 @@ static dboolean K_PickUp(player_t *player, mobj_t *picked)
 		}
 		else
 		{
+			if (player->backupitemtype == KITEM_PICKPOCKETHYU)		//SCS ADD START - If you swap out your backup item for something else, and you swap out your pickpocket, you lose the combo
+			{
+				K_AddMessageForPlayer(player, va("Pickpocket Combo Lost..."), true, false);
+				player->pickpockethyucombo = 0;
+			}														//SCS ADD END
+			
 			K_DropPaperItem(player, player->backupitemtype, player->backupitemamount);
 			player->backupitemtype = type;
 			K_SetPlayerBackupItemAmount(player, amount);
