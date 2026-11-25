@@ -812,8 +812,8 @@ CloudFreeze:
 			}
 		}
 		
-		//if ((t1->target && t1->target != t2) || !t1->target)		//The way this is set up means it cannot be picked up by the player that threw it if PickMeUp is disabled. This is normal, not a bug!
-		if (!K_TryPickMeUp(t1, t2, false) && t1->type != MT_SOLFIRE_TRAP)
+		if ((t1->target && t1->target != t2) || !t1->target)		//The way this is set up means it cannot be picked up by the player that threw it if PickMeUp is disabled. This is normal, not a bug!
+		//if (!K_TryPickMeUp(t1, t2, false) && t1->type != MT_SOLFIRE_TRAP)
 		{
 			SpawnSolDeathEffect(t2, t1);		
 				

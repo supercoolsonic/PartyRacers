@@ -11449,7 +11449,7 @@ void K_drawKartHUD(void)
 					;
 				else if ((gametyperules & GTR_POWERSTONES) && !K_PlayerTallyActive(stplyr))
 				{
-					if (!battleprisons)
+					if (!battleprisons && cv_toggle_battleemeralds_net.value)							//SCS EDIT - Don't draw the emerald HUD if they're disabled
 					{																		//SCS - RADIO START
 						if (cv_customemeraldhud.value >= 1 && r_splitscreen == 0) 
 							RR_drawKartEmeralds();
