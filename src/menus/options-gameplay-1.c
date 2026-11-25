@@ -135,7 +135,7 @@ menuitem_t OPTIONS_PartyGameplay[] =								//SCS ADD START
 	{IT_HEADER, "Extra Battle Options", NULL,
 		NULL, {NULL}, 0, 0},
 		
-	{IT_STRING | IT_CVAR, "Toggle Combat UFU", "Should the Combat UFO spawn at all during Battle?",
+	{IT_STRING | IT_CVAR, "Toggle Combat UFO", "Should the Combat UFO spawn at all during Battle?",
 		NULL, {.cvar = &cv_toggle_combatufo_net}, 0, 0},  
 		
 	{IT_STRING | IT_CVAR, "Toggle Emeralds", "Should the chaos emeralds appear during Battle?",

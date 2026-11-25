@@ -9676,6 +9676,8 @@ static void K_drawKartMinimap(void)
 		mobj_t *spawner = Obj_GetNextUFOSpawner();
 		splitflags &= ~V_HUDTRANS;
 		splitflags |= V_HUDTRANSHALF;
+		
+		if (!cv_toggle_combatufo_net.value)									//SCS ADD - don't even draw the timer if the combat UFO is disabled
 		K_DrawKartUFOTimer(spawner->x, spawner->y, x, y, splitflags);
 		splitflags = prevsplitflags;
 	}
