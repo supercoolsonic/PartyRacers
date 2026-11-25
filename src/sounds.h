@@ -435,7 +435,25 @@ typedef enum
 	sfx_s1cd,
 	sfx_s1ce,
 	sfx_s1cf,
-
+	
+	// S1 proto sounds
+	sfx_s0a1,
+	sfx_s0a8,
+	sfx_s0a9,
+	sfx_s0b0,
+	sfx_s0b1,
+	sfx_s0b2,
+	sfx_s0b3,
+	sfx_s0ba,
+	sfx_s0bf,
+	sfx_s0c2,
+	sfx_s0c3,
+	sfx_s0c9,
+	sfx_s0cA,
+	sfx_s0d1,
+	sfx_s0d2,
+	sfx_s0d3,
+	
 	// S2 sounds
 	sfx_s220,
 	sfx_s221,
@@ -518,6 +536,27 @@ typedef enum
 	sfx_s26e,
 	sfx_s26f,
 	sfx_s270,
+	
+	//S2 proto sounds
+	sfx_cec0,
+	sfx_ceef,
+	sfx_swd0,
+	sfx_swd1,
+	sfx_swd2,
+	sfx_swd3,
+	sfx_swd4,
+	sfx_swd5,
+	sfx_swd6,
+	sfx_swd7,
+	sfx_swd8,
+	sfx_swd9,
+	sfx_swda,
+	sfx_swdb,
+	sfx_swdc,
+	sfx_swdd,
+	sfx_swde,
+	sfx_swdf,
+	sfx_swe0,
 
 	// S3&K sounds
 	sfx_s3k2b,

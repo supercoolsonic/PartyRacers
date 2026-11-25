@@ -259,6 +259,9 @@ void M_GameplayOptions(int32_t choice)
 {
 	(void)choice;
 	OPTIONS_GameplayItemsDef.music = currentMenu->music;
+	OPTIONS_GameplayItemsDef_Party.music = currentMenu->music;		//SCS ADD
+	OPTIONS_PartyGameplayDef.music = currentMenu->music;
+	OPTIONS_GameplayPowerupsDef.music = currentMenu->music;
 	M_OptionsMenuGoto(&OPTIONS_GameplayDef);
 	OPTIONS_MainDef.lastOn = mopt_gameplay;
 }

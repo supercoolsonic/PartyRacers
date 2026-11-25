@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <iterator>
+#include <vector>			//SCS ADD
 
 #include "../math/fixed.hpp"
 #include "../mobj.hpp"
@@ -30,6 +31,7 @@
 using srb2::math::Fixed;
 using srb2::Mobj;
 using srb2::MobjList;
+using std::size_t;
 
 extern "C" consvar_t cv_battleufotest;
 extern "C" consvar_t cv_toggle_combatspawntime_net;	//SCS ADD
@@ -181,38 +183,36 @@ void Obj_BattleUFODeath(mobj_t *mobj, mobj_t *inflictor)
 	UFO* ufo = static_cast<UFO*>(mobj);
 	const int8_t flip = P_MobjFlip(ufo);
 	//const kartitems_t pwrup = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));
-	kartitems_t pwrup = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));				//SCS EDIT																					//SCS ADD START
-	uint8_t numtries = 1;
+	kartitems_t pwrup;// = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));				//SCS EDIT
+	uint8_t numtries = 1;																								//SCS ADD START
+	uint8_t i, m = 0;
+	uint16_t k = 0;
+	std::vector<uint16_t> enabledpowerups = { FIRSTPOWERUP };
+	std::size_t length;
+	dboolean IsAnyPowerupEnabled = false;
 	
-	/*if (!cv_battlepowerups[0].value)
-		CONS_Printf("Super Power: Deactivated\n");
-	if (!cv_battlepowerups[1].value)
-		CONS_Printf("Mega Barrier: Deactivated\n");
-	if (!cv_battlepowerups[2].value)
-		CONS_Printf("Bumper Restock: Deactivated\n");
-	if (!cv_battlepowerups[3].value)
-		CONS_Printf("Rhythm Badge: Deactivated\n");
-	if (!cv_battlepowerups[4].value)
-		CONS_Printf("Super Flicky: Deactivated\n");
-	if (!cv_battlepowerups[5].value)
-		CONS_Printf("Bonus: Deactivated\n");*/
-	
-
-	ReCheckPowerup:	
-	//CONS_Printf("Powerup value we got is %d\n", (pwrup - FIRSTPOWERUP));
-	
-	if (!cv_battlepowerups[pwrup - FIRSTPOWERUP].value && numtries < 100)	//It's not likely at all, but for a first draft of this, this is fine enough. It can TECHNICALLY override your toggles if it seriously fails to roll an active powerup 100 fucking times.
-	{																		//But if that happens, maybe you need to be prayin to God some more lmao
-		//CONS_Printf("We are not available, trying a reroll!\n");			//Or it can happen if you toggle off all powerups during a Battle (?), in which case whatever it rolls on the 100th try is what you get. ....Maybe, don't do that.
-		pwrup = static_cast<kartitems_t>(P_RandomRange(PR_BATTLEUFO, FIRSTPOWERUP, LASTPOWERUP));
-		numtries++;
-		CONS_Printf("Num tries %d\n", numtries);
-		goto ReCheckPowerup;
-	}
-	else if (numtries >= 100)
+	for (i = 0; i < 6; i++)
 	{
-		CONS_Printf("RNG overpowers you...");	//Don't buy a lottery ticket today. Or do. Whatever.
-	}																													//SCS ADD END
+		if (cv_battlepowerups[i].value)
+		{
+			//CONS_Printf("Powerup added to the vector array is %d\n", i);
+			length = std::size(enabledpowerups);
+			enabledpowerups[length-1] = (i+FIRSTPOWERUP);
+			enabledpowerups.resize(length+1);
+			IsAnyPowerupEnabled = true;
+			m = length;
+			//CONS_Printf("Current length is %d\n", m);
+		}
+	}
+	
+	if (!IsAnyPowerupEnabled)
+		return;
+	else
+	{
+		k = (P_RandomRange(PR_BATTLEUFO, 0, (m-1)));
+		pwrup = static_cast<kartitems_t>(enabledpowerups[k]);
+		//CONS_Printf("Powerup value we got is %d\n", (pwrup - FIRSTPOWERUP));
+	}																											//SCS ADD END
 
 	ufo->momz = -(8*mapobjectscale)/2;
 
