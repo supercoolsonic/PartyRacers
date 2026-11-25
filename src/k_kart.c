@@ -8501,7 +8501,7 @@ void K_DoPogoSpring(mobj_t *mo, fixed_t vertispeed, uint8_t sound)
 	}
 }
 
-void K_DoYellowPogoSpring(mobj_t *mo, fixed_t vertispeed, uint8_t sound)
+void K_DoYellowPogoSpring(mobj_t *mo, fixed_t vertispeed, uint8_t sound)		//SCS ADD
 {
 	fixed_t thrust = 0;
 	dboolean dontapplymomz = false;
@@ -8548,7 +8548,7 @@ void K_DoYellowPogoSpring(mobj_t *mo, fixed_t vertispeed, uint8_t sound)
 	{
 		mo->momz = FixedMul(thrust, mapobjectscale);
 
-		if (mo->eflags & MFE_UNDERWATER && !(mo->player && mo->player->curshield == KSHIELD_BUBBLE))		//SCS ADD
+		if (mo->eflags & MFE_UNDERWATER && !(mo->player && mo->player->curshield == KSHIELD_BUBBLE))
 		{
 			mo->momz = FixedDiv(mo->momz, FixedSqrt(3*FRACUNIT));
 		}
