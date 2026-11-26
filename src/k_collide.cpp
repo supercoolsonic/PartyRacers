@@ -1333,10 +1333,10 @@ dboolean K_MegaChopperCollide(mobj_t *t1, mobj_t *t2)			//SCS ADD
 		
 		t2->player->rings = (t2->player->rings - 10);
 		
-		if (t2->player->rings < -1*t2->player->ringlimit)	//SCS EDIT
+		if (t2->player->rings < -1*t2->player->ringlimit)
 		{
 			t2->player->invincibilitytimer = 0;
-			t2->player->rings = -1*t2->player->ringlimit;	//SCS EDIT
+			t2->player->rings = -1*t2->player->ringlimit;
 			t2->player->masteremeraldinvincibility = false;
 			t2->player->usedmasteremeraldduringringboxaward = false;
 			P_KillMobj(t2->player->mo, NULL, NULL, DMG_NORMAL);					
@@ -1353,9 +1353,7 @@ dboolean K_MegaChopperCollide(mobj_t *t1, mobj_t *t2)			//SCS ADD
 				if (t1->target->player->megachoppertimer > (itemtime*2))
 					t1->target->player->megachoppertimer = (itemtime*2);
 			}
-			
 		}
-		
 	}
 	else
 	{
