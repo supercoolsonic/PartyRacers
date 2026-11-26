@@ -11665,6 +11665,12 @@ void K_KartPlayerThink(player_t *player, ticcmd_t *cmd)
 		// freeze the stunned timer while baildrop is active
 		// while retaining the value that was initially set
 		player->stunned++;
+		
+		if (player->orbitmasteremerald)								//SCS ADD START
+		{
+			P_RemoveMobj(player->orbitmasteremerald);
+			player->orbitmasteremerald = NULL;
+		}															//SCS ADD END
 
 		mobj_t *pmo = player->mo;
 		// particle spawn
