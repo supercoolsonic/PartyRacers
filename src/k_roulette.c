@@ -180,18 +180,18 @@ static uint32_t K_DynamicItemOddsBattle[NUMKARTRESULTS-1][2] =
 	{0, 0}, //yellowpogospring
 	{0, 0}, //timestone
 	{0, 0}, //bluepogospring
-	{10, 2}, //normalshield
-	{14, 2}, //megachopper
-	{11, 2}, //armashield
-	{14, 3}, //afterburnerjawz
-	{13, 2}, //pressuremine
-	{10, 1}, //chameleonblaster
-	{10, 2}, //eggblaster
+	{0, 0}, //normalshield
+	{0, 0}, //megachopper
+	{0, 0}, //armashield
+	{12, 3}, //afterburnerjawz
+	{10, 2}, //pressuremine
+	{0, 0}, //chameleonblaster
+	{12, 2}, //eggblaster
 	{0, 0}, //ringgun
 	{0, 0}, //butlerhyudoro
 	{0, 0}, //octus
 	{0, 0}, //icedus
-	{10, 2}, //slicer
+	{11, 2}, //slicer
 	{10, 2}, //sol
 	{0, 0}, // ringbonus
 	{0, 0},	 // playerswap							//SCS ADD END
@@ -202,12 +202,12 @@ static uint32_t K_DynamicItemOddsBattle[NUMKARTRESULTS-1][2] =
 	{13, 3}, // quadorbinaut
 	{13, 3}, // dualjawz
 	{10, 2}, // triplegachabom
-	{7, 1}, // decabanana								//SCS ADD START
+	{0, 0}, // decabanana								//SCS ADD START
 	{16, 1}, // dualafterburnerjawz
 	{0, 0}, // tripleicedus
 	{0, 0}, // quadicedus
-	{12, 1}, // triplesol
-	{10, 1}, // quadsol									//SCS ADD END
+	{13, 1}, // triplesol
+	{16, 1}, // quadsol									//SCS ADD END
 };
 
 static uint32_t K_DynamicItemOddsSpecial[NUMKARTRESULTS-1][2] =

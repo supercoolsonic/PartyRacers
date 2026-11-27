@@ -18329,7 +18329,11 @@ void K_MoveKartPlayer(player_t *player, dboolean onground)
 								//player->inkblotchtimer = 9999;				//debug
 								K_AdjustPlayerItemAmount(player, -1);
 								player->throwdir = 0;
-								K_ThrowKartItem(player, true, MT_INKBUBBLE, -1, 0, 0);
+								mobj_t *inkbub = K_ThrowKartItem(player, true, MT_INKBUBBLE, -1, 0, 0);
+								
+								if (inkbub)
+									S_StartSound(inkbub, sfx_swda);
+								
 								K_PlayAttackTaunt(player->mo);
 								player->botvars.itemconfirm = 0;
 							}

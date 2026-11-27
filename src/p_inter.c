@@ -4972,7 +4972,7 @@ dboolean P_DamageMobj(mobj_t *target, mobj_t *inflictor, mobj_t *source, int32_t
 					}
 
 					// if the inflictor is a landmine, its reactiontime will be non-zero if it is still moving
-					if ((inflictor->type == MT_LANDMINE || inflictor->type == MT_PRESSUREMINE) && inflictor->reactiontime > 0)
+					if ((inflictor->type == MT_LANDMINE || inflictor->type == MT_PRESSUREMINE) && inflictor->reactiontime > 0)		//SCS EDIT
 					{
 						// reduce tumble severity to account for getting beaned point blank sometimes
 						softenTumble = true;
