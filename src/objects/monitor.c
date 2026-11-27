@@ -719,7 +719,7 @@ Obj_MonitorOnDeath
 	if (monitor != NULL && monitor_swapowner(monitor) != NULL && monitor_swapowner(monitor) != source)	//SCS ADD - player swap item
 	{
 		//CONS_Printf("Monitor broken - we swappin!\n");
-		DoPlayerPositionSwap(source, monitor_swapowner(monitor));
+		DoPlayerPositionSwap(source, monitor_swapowner(monitor), false);
 		source = monitor_swapowner(monitor);						//SCS - the player who swapified the monitor gets the items and emerald!
 	}
 

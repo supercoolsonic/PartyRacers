@@ -98,6 +98,8 @@ int	snprintf(char *str, size_t n, const char *fmt, ...);
 #include "radioracers/rr_cvar.h"
 #include "radioracers/rr_hud.h"								//SCS - RADIO END
 
+#include "r_skins.h"										//SCS ADD
+
 fixed_t M_TimeFrac(tic_t tics, tic_t duration)
 {
 	return tics < duration ? (tics * FRACUNIT + rendertimefrac_unpaused) / duration : FRACUNIT;
@@ -7591,6 +7593,28 @@ static void M_CacheAddonPatches(void)
 	addonsp[NUM_EXT+4] = W_CachePatchName("M_FSAVE", PU_STATIC);
 }
 
+void DrawAddonInfo(void)				//SCS ADD - largely copypasted from the version info on the main menu
+{
+	int32_t texty = vid.height - 23*vid.dupy;
+	int32_t textx = vid.width - 114*vid.dupx;
+	int32_t trans = 5;
+
+	trans = (trans<<V_ALPHASHIFT)|V_NOSCALESTART;
+
+#define addtext(f, str) {\
+	V_DrawThinString(textx, texty, trans|f, str);\
+	texty -= 10*vid.dupy;\
+}
+
+	addtext(trans, va("%d / %d followers used", numfollowers, MAXFOLLOWERS));
+	addtext(trans, va("%d / %d follower cats used", numfollowercategories, MAXFOLLOWERCATEGORIES));
+	addtext(trans, va("%d / %d color slots used", numskincolors, MAXSKINCOLORS));
+	addtext(trans, va("%d / %d skins used", numskins, MAXSKINS));
+	addtext(trans, va("\x82Stats:\x80"));
+
+#undef addtext
+}
+
 #define addonsseperation 16
 
 void M_DrawAddons(void)
@@ -7731,6 +7755,8 @@ void M_DrawAddons(void)
 	m = numwadfiles-(mainwads+musicwads);
 
 	V_DrawCenteredMenuString(BASEVIDWIDTH/2, y+4, (majormods ? highlightflags : V_TRANSLUCENT), va("%ld ADD-ON%s LOADED", (long)m, (m == 1) ? "" : "S")); //+2 for music, sounds, +1 for bios.pk3
+	
+	DrawAddonInfo(); //SCS ADD
 }
 
 #undef addonsseperation

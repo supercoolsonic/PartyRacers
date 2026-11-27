@@ -32,6 +32,8 @@
 #include "m_easing.h"
 #include "r_skins.h"
 
+#include "k_battle.h"	//SCS ADD
+
 angle_t K_GetCollideAngle(mobj_t *t1, mobj_t *t2)
 {
 	fixed_t momux, momuy;
@@ -869,7 +871,7 @@ dboolean K_SlicerClawCollide(mobj_t *t1, mobj_t *t2)			//SCS ADD
 	return true;
 }
 
-void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2)	//SCS ADD
+void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2, dboolean directhit)	//SCS ADD
 {
 	if (t2->player)
 	{
@@ -880,10 +882,19 @@ void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2)	//SCS ADD
 			fixed_t x_1, y_1, z_1, momx_1, momy_1, momz_1, x_2, y_2, z_2;
 			angle_t angle_1;
 			mobj_t *bullshit;
+			uint8_t transfer, swapperhealth, emeraldnum, scorenum, spherenum, bumpernum = 0;
 			
 			if (!t1->player)	//hit with the throwable sticker or hologram
 			{
-				mockplayer2 = *t1->target;
+				if (directhit)
+				{
+					mockplayer2 = *t1->target;
+					swapperhealth = mockplayer2.health;
+					emeraldnum = mockplayer2.player->emeralds;
+					scorenum = mockplayer2.player->roundscore;
+					spherenum = mockplayer2.player->spheres;
+					bumpernum = K_Bumpers(mockplayer2.player);
+				}
 				bullshit = P_SpawnMobj(t1->target->x, t1->target->y, t1->target->z, MT_XEMBEAM);
 			}
 			else				//broke a swapified monitor
@@ -908,9 +919,60 @@ void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2)	//SCS ADD
 				y_2 = bullshit->y;
 				z_2 = bullshit->z;
 			
-				/*player->emeralds = mockplayer2->emeralds;
-				player->spheres = mockplayer2->spheres;
-				player->roundscore = mockplayer2->roundscore;*/
+				if (directhit)
+				{
+					if (t2->player->emeralds > mockplayer2.player->emeralds)				//gimme those emeralds first!
+					{
+						CONS_Printf("We're taking emeralds!\n");
+						mockplayer2.player->emeralds = t2->player->emeralds;
+						transfer = 1;
+					}
+					else if (t2->player->roundscore > mockplayer2.player->roundscore)		//if you've got more emeralds, then gimme that score
+					{
+						CONS_Printf("We're taking score!\n");
+						mockplayer2.player->roundscore = t2->player->roundscore;
+						transfer = 2;
+					}
+					else if (K_Bumpers(t2->player) > K_Bumpers(mockplayer2.player))				//Winning in both score and emeralds? What about bumers?
+					{
+						CONS_Printf("We're taking bumpers!\n");
+						//K_GiveBumpersToPlayer(mockplayer2.player, t2->player, t2->health);
+						K_TakeBumpersFromPlayer(mockplayer2.player, t2->player, (K_Bumpers(t2->player) - bumpernum));
+						t2->health -= (K_Bumpers(t2->player) - bumpernum);
+						transfer = 3;
+					}
+					else if (t2->player->spheres > mockplayer2.player->spheres)				//Alright, you're pretty well-off. What about the sphere meter...?
+					{
+						CONS_Printf("We're taking spheres!\n");
+						mockplayer2.player->spheres = t2->player->spheres;
+						transfer = 4;
+					}
+
+					switch (transfer)
+					{
+						case 1:
+							t2->player->emeralds = emeraldnum;
+						break;
+						
+						case 2:
+							t2->player->roundscore = scorenum;
+						break;
+						
+						case 3:
+							; //nothing, since the bumper transfer already happened
+							//K_GiveBumpersToPlayer(t2->player, mockplayer2.player, swapperhealth);
+						break;
+						
+						case 4:
+							t2->player->spheres = spherenum;
+						break;
+						
+						default:
+							;//do nothing
+						break;
+					}
+				}
+
 				t2->x = x_2;
 				t2->y = y_2;
 				t2->z = z_2;	
@@ -922,11 +984,8 @@ void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2)	//SCS ADD
 				t2->player->hyudorotimer += 70;	
 			}
 
-			/*mockplayer2->emeralds = player1_emeralds;
-			mockplayer2->spheres = player1_spheres;
-			mockplayer2->roundscore = player1_roundscore;*/
 			if (!t1->player)
-			{
+			{	
 				t1->target->x = x_1;
 				t1->target->y = y_1;
 				t1->target->z = z_1;
@@ -984,13 +1043,14 @@ dboolean K_PlayerSwapCollide(mobj_t *t1, mobj_t *t2)			//SCS ADD
 		//return true;
 
 	if (t2->type != MT_MONITOR)
-		DoPlayerPositionSwap(t1, t2);
+		DoPlayerPositionSwap(t1, t2, t1->type == MT_SWAPSTICKER ? true : false);
 	else
 	{
 		t2->tracer = t1->target;			//Assign the player to the monitor, which swapifies the graphics and allows it to do the teleport when broken.
 		t1->fuse *= 2;						//Lengthen the lifetime of the monitor, so it has more chances to actually do something instead of just fading away a few seconds later...
 		P_RemoveMobj(t1);
 		S_StartSound(t2, sfx_kc44);
+		S_StartSound(t2, sfx_swd8);
 		//CONS_Printf("We swapified the monitor!\n");
 	}
 

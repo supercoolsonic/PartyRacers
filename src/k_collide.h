@@ -44,7 +44,7 @@ dboolean K_PickpocketCollide(mobj_t *t1, mobj_t *t2);
 
 dboolean K_MegaChopperCollide(mobj_t *t1, mobj_t *t2);
 
-void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2);
+void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2, dboolean directhit);
 
 void K_ArmageddonShieldAttack(mobj_t *actor, fixed_t size);
 void K_IcedusBlastAttack(mobj_t *actor, fixed_t size);
