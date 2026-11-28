@@ -923,27 +923,30 @@ void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2, dboolean directhit)	//SCS ADD
 				{
 					if (t2->player->emeralds > mockplayer2.player->emeralds)				//gimme those emeralds first!
 					{
-						CONS_Printf("We're taking emeralds!\n");
+						K_AddMessageForPlayer(mockplayer2.player, va("Swapped Chaos Emeralds!"), true, false);
+						K_AddMessageForPlayer(t2->player, va("Swapped Chaos Emeralds!"), true, false);
 						mockplayer2.player->emeralds = t2->player->emeralds;
 						transfer = 1;
 					}
 					else if (t2->player->roundscore > mockplayer2.player->roundscore)		//if you've got more emeralds, then gimme that score
 					{
-						CONS_Printf("We're taking score!\n");
+						K_AddMessageForPlayer(mockplayer2.player, va("Swapped Score!"), true, false);
+						K_AddMessageForPlayer(t2->player, va("Swapped Score!"), true, false);
 						mockplayer2.player->roundscore = t2->player->roundscore;
 						transfer = 2;
 					}
 					else if (K_Bumpers(t2->player) > K_Bumpers(mockplayer2.player))				//Winning in both score and emeralds? What about bumers?
 					{
-						CONS_Printf("We're taking bumpers!\n");
-						//K_GiveBumpersToPlayer(mockplayer2.player, t2->player, t2->health);
+						K_AddMessageForPlayer(mockplayer2.player, va("Swapped Bumpers!"), true, false);
+						K_AddMessageForPlayer(t2->player, va("Swapped Bumpers!"), true, false);
 						K_TakeBumpersFromPlayer(mockplayer2.player, t2->player, (K_Bumpers(t2->player) - bumpernum));
 						t2->health -= (K_Bumpers(t2->player) - bumpernum);
 						transfer = 3;
 					}
 					else if (t2->player->spheres > mockplayer2.player->spheres)				//Alright, you're pretty well-off. What about the sphere meter...?
 					{
-						CONS_Printf("We're taking spheres!\n");
+						K_AddMessageForPlayer(mockplayer2.player, va("Swapped Sphere Meter!"), true, false);
+						K_AddMessageForPlayer(t2->player, va("Swapped Sphere Meter!"), true, false);
 						mockplayer2.player->spheres = t2->player->spheres;
 						transfer = 4;
 					}
@@ -960,7 +963,6 @@ void DoPlayerPositionSwap(mobj_t *t1, mobj_t *t2, dboolean directhit)	//SCS ADD
 						
 						case 3:
 							; //nothing, since the bumper transfer already happened
-							//K_GiveBumpersToPlayer(t2->player, mockplayer2.player, swapperhealth);
 						break;
 						
 						case 4:
