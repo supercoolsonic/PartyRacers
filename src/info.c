@@ -4888,7 +4888,7 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] =
 		48*FRACUNIT,    // radius
 		32*FRACUNIT,    // height
 		0,              // display offset
-		24*FRACUNIT,    // mass
+		24*FRACUNIT,    // mass								//SCS EDIT
 		0,              // damage
 		sfx_None,       // activesound
 		MF_SOLID|MF_SPRING|MF_NOGRAVITY|MF_DONTENCOREMAP, // flags

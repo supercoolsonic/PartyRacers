@@ -127,25 +127,20 @@ menuitem_t OPTIONS_GameplayItems_Party[] =		//SCS ADD
 {
 		// Mostly handled by the drawing function.
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Deca-Banana",			NULL, {.routine = M_HandleItemToggles}, KRITEM_DECABANANA, 0},
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Blinker Mine",			NULL, {.routine = M_HandleItemToggles}, KITEM_PRESSUREMINE, 0},	
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Pickpocket Hyudoro",	NULL, {.routine = M_HandleItemToggles}, KITEM_PICKPOCKETHYU, 0},
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Butler Hyudoro",		NULL, {.routine = M_HandleItemToggles}, KITEM_BUTLERHYU, 0},
-	
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Master Emerald",		NULL, {.routine = M_HandleItemToggles}, KITEM_MASTEREMERALD, 0},
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Yellow Pogo Spring",	NULL, {.routine = M_HandleItemToggles}, KITEM_YOGOSPRING, 0},
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Blue Pogo Spring",		NULL, {.routine = M_HandleItemToggles}, KITEM_BOGOSPRING, 0},
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Time Stone",		 	NULL, {.routine = M_HandleItemToggles}, KITEM_TIMESTONE, 0},
-
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Balkiry",				NULL, {.routine = M_HandleItemToggles}, KITEM_ABURNERJAWZ, 0},
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Balkiry x2",			NULL, {.routine = M_HandleItemToggles}, KRITEM_DUALABURNERJAWZ, 0},	
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Normal Shield",			NULL, {.routine = M_HandleItemToggles}, KITEM_NORMALSHIELD, 0},
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Armageddon Shield",		NULL, {.routine = M_HandleItemToggles}, KITEM_ARMASHIELD, 0},
-
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Chameleon Blaster",		NULL, {.routine = M_HandleItemToggles}, KITEM_CHAMBLASTER, 0},	
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Checker Wrecker",		NULL, {.routine = M_HandleItemToggles}, KITEM_WRECKINGBALL, 0},
-	{IT_KEYHANDLER | IT_NOTHING, NULL, "Mega Chopper",			NULL, {.routine = M_HandleItemToggles}, KITEM_MEGACHOPPER, 0},
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Octus",					NULL, {.routine = M_HandleItemToggles}, KITEM_OCTUS, 0},
 	
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Balkiry",				NULL, {.routine = M_HandleItemToggles}, KITEM_ABURNERJAWZ, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Balkiry x2",			NULL, {.routine = M_HandleItemToggles}, KRITEM_DUALABURNERJAWZ, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Blinker Mine",			NULL, {.routine = M_HandleItemToggles}, KITEM_PRESSUREMINE, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Checker Wrecker",		NULL, {.routine = M_HandleItemToggles}, KITEM_WRECKINGBALL, 0},
+
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Chameleon Blaster",		NULL, {.routine = M_HandleItemToggles}, KITEM_CHAMBLASTER, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Mega Chopper",			NULL, {.routine = M_HandleItemToggles}, KITEM_MEGACHOPPER, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Master Emerald",		NULL, {.routine = M_HandleItemToggles}, KITEM_MASTEREMERALD, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Time Stone",		 	NULL, {.routine = M_HandleItemToggles}, KITEM_TIMESTONE, 0},
+
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Ring Gun",				NULL, {.routine = M_HandleItemToggles}, KITEM_RINGGUN, 0},
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Sol",					NULL, {.routine = M_HandleItemToggles}, KITEM_SOL, 0},
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Sol x3",				NULL, {.routine = M_HandleItemToggles}, KRITEM_TRIPLESOL, 0},
@@ -155,6 +150,11 @@ menuitem_t OPTIONS_GameplayItems_Party[] =		//SCS ADD
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Icedus",				NULL, {.routine = M_HandleItemToggles}, KITEM_ICEDUS, 0},
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Icedus x3",				NULL, {.routine = M_HandleItemToggles}, KRITEM_TRIPLEICEDUS, 0},
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Icedus x4",				NULL, {.routine = M_HandleItemToggles}, KRITEM_QUADICEDUS, 0},
+	
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Normal Shield",			NULL, {.routine = M_HandleItemToggles}, KITEM_NORMALSHIELD, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Armageddon Shield",		NULL, {.routine = M_HandleItemToggles}, KITEM_ARMASHIELD, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Yellow Pogo Spring",	NULL, {.routine = M_HandleItemToggles}, KITEM_YOGOSPRING, 0},
+	{IT_KEYHANDLER | IT_NOTHING, NULL, "Blue Pogo Spring",		NULL, {.routine = M_HandleItemToggles}, KITEM_BOGOSPRING, 0},
 
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Slicer",				NULL, {.routine = M_HandleItemToggles}, KITEM_SLICER, 0},
 	{IT_KEYHANDLER | IT_NOTHING, NULL, "Super Jackpot",			NULL, {.routine = M_HandleItemToggles}, KITEM_SUPERJACKPOT, 0},

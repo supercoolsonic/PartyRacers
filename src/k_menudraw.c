@@ -991,6 +991,28 @@ static void M_DrawPausedText(int32_t x)
 	V_DrawFixedPatch(x, -5*FRACUNIT, FRACUNIT, snapFlags,       pausetext, NULL);
 }
 
+void DrawAddonInfo(void)				//SCS ADD - largely copypasted from the version info on the main menu
+{
+	int32_t texty = vid.height - 23*vid.dupy;
+	int32_t textx = vid.width - 114*vid.dupx;
+	int32_t trans = 5;
+
+	trans = (trans<<V_ALPHASHIFT)|V_NOSCALESTART;
+
+#define addtext(f, str) {\
+	V_DrawThinString(textx, texty, trans|f, str);\
+	texty -= 10*vid.dupy;\
+}
+
+	addtext(trans, va("%d / %d followers used", numfollowers, MAXFOLLOWERS));
+	addtext(trans, va("%d / %d follower cats used", numfollowercategories, MAXFOLLOWERCATEGORIES));
+	addtext(trans, va("%d / %d color slots used", numskincolors, MAXSKINCOLORS));
+	addtext(trans, va("%d / %d skins used", numskins, MAXSKINS));
+	addtext(trans, va("\x82Stats:\x80"));
+
+#undef addtext
+}
+
 //
 // M_Drawer
 // Called after the view has been rendered,
@@ -1064,6 +1086,10 @@ void M_Drawer(void)
 		if (currentMenu == &MainDef)
 		{
 			F_VersionDrawer();
+		}
+		else if (currentMenu == &MISC_AddonsDef)
+		{
+			DrawAddonInfo();
 		}
 
 		// Draw typing overlay when needed, above all other menu elements.
@@ -6526,6 +6552,56 @@ static void DrawMappedString(int32_t x, int32_t y, int32_t option, int font, con
 	);
 }
 
+uint8_t GetItemUsage(uint32_t item)			//SCS ADD START
+{
+	switch (item)
+	{
+		case KITEM_ROCKETSNEAKER:
+		case KITEM_INVINCIBILITY:
+		case KITEM_EGGMAN:
+		case KITEM_LANDMINE:
+		case KITEM_SPB:
+		case KITEM_SHRINK:
+		case KITEM_LIGHTNINGSHIELD:
+		case KITEM_FLAMESHIELD:
+		case KITEM_HYUDORO:
+		case KITEM_SUPERRING:
+		case KITEM_KITCHENSINK:
+		case KITEM_DROPTARGET:
+		case KITEM_GARDENTOP:
+		case KITEM_STONESHOE:
+		case KITEM_TOXOMISTER:
+		case KITEM_SUPERJACKPOT:
+		case KITEM_MASTEREMERALD:
+		case KITEM_PICKPOCKETHYU:
+		case KITEM_YOGOSPRING:
+		case KITEM_TIMESTONE:
+		case KITEM_NORMALSHIELD:
+		case KITEM_MEGACHOPPER:
+		case KITEM_ARMASHIELD:
+		case KITEM_CHAMBLASTER:
+		case KITEM_RINGGUN:
+		case KITEM_BUTLERHYU:
+		case KITEM_OCTUS:
+		case KITEM_ICEDUS:
+		case KITEM_RINGCAPBONUS:
+		case KRITEM_DUALSNEAKER:
+		case KRITEM_TRIPLEBANANA:
+		case KRITEM_DECABANANA:
+		case KRITEM_DUALABURNERJAWZ:
+		case KRITEM_TRIPLEICEDUS:
+		case KRITEM_QUADICEDUS:
+			return 1;	//it's available only in Race
+		break;
+		case KITEM_BOGOSPRING:
+		case KITEM_PLAYERSWAP:
+			return 2;	//it's available only in Battle
+		break;
+	}
+	
+	return 0;	//it's available in both Race and Battle
+}											//SCS ADD END
+
 void M_DrawItemToggles(void)
 {
 	static uint8_t black[256];
@@ -6544,6 +6620,7 @@ void M_DrawItemToggles(void)
 	consvar_t *cv;
 	int32_t i, drawnum;
 	patch_t *pat;
+	uint8_t mode;		//SCS ADD
 
 	x = currentMenu->x
 		+ M_EaseWithTransition(Easing_Linear, 5 * 64);
@@ -6569,6 +6646,8 @@ void M_DrawItemToggles(void)
 	}
 
 	patch_t *isbg = W_CachePatchName("K_ISBG", PU_CACHE);
+	patch_t *irbg = W_CachePatchName("K_RSBG", PU_CACHE);		//SCS ADD
+	patch_t *ibbg = W_CachePatchName("K_BSBG", PU_CACHE);		//SCS ADD
 	patch_t *isbgd = W_CachePatchName("K_ISBGD", PU_CACHE);
 	patch_t *ismul = W_CachePatchName("K_ISMUL", PU_CACHE);
 	patch_t *isstrk = W_CachePatchName("K_ISSTRK", PU_CACHE);
@@ -6604,8 +6683,10 @@ void M_DrawItemToggles(void)
 			cv = &cv_items[currentMenu->menuitems[thisitem].mvar1-1];
 
 			drawnum = K_ItemResultToAmount(currentMenu->menuitems[thisitem].mvar1, NULL);
+			
+			mode = GetItemUsage(currentMenu->menuitems[thisitem].mvar1);						//SCS ADD
 
-			V_DrawScaledPatch(x, y, 0, cv->value ? isbg : isbgd);
+			V_DrawScaledPatch(x, y, 0, cv->value ? mode == 0 ? isbg : mode == 1 ? irbg : ibbg : isbgd);		//SCS EDIT
 
 			if (drawnum > 1)
 				V_DrawScaledPatch(x, y, 0, ismul);
@@ -6658,7 +6739,15 @@ void M_DrawItemToggles(void)
 			drawnum = K_ItemResultToAmount(currentMenu->menuitems[itemOn].mvar1, NULL);
 
 			if (cv->value)
-				V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName("K_ITBG", PU_CACHE));
+			{
+				mode = GetItemUsage(currentMenu->menuitems[itemOn].mvar1);						//SCS ADD - EDIT - draw different bg whether item is race-only, battle-only, or can appear in both
+				if (mode < 1)
+					V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName("K_ITBG", PU_CACHE));
+				else
+				{
+					V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName(mode == 1 ? "K_IRBG" : "K_IBBG", PU_CACHE));
+				}
+			}
 			else
 				V_DrawScaledPatch(onx-1, ony-2, 0, W_CachePatchName("K_ITBGD", PU_CACHE));
 
@@ -7593,28 +7682,6 @@ static void M_CacheAddonPatches(void)
 	addonsp[NUM_EXT+4] = W_CachePatchName("M_FSAVE", PU_STATIC);
 }
 
-void DrawAddonInfo(void)				//SCS ADD - largely copypasted from the version info on the main menu
-{
-	int32_t texty = vid.height - 23*vid.dupy;
-	int32_t textx = vid.width - 114*vid.dupx;
-	int32_t trans = 5;
-
-	trans = (trans<<V_ALPHASHIFT)|V_NOSCALESTART;
-
-#define addtext(f, str) {\
-	V_DrawThinString(textx, texty, trans|f, str);\
-	texty -= 10*vid.dupy;\
-}
-
-	addtext(trans, va("%d / %d followers used", numfollowers, MAXFOLLOWERS));
-	addtext(trans, va("%d / %d follower cats used", numfollowercategories, MAXFOLLOWERCATEGORIES));
-	addtext(trans, va("%d / %d color slots used", numskincolors, MAXSKINCOLORS));
-	addtext(trans, va("%d / %d skins used", numskins, MAXSKINS));
-	addtext(trans, va("\x82Stats:\x80"));
-
-#undef addtext
-}
-
 #define addonsseperation 16
 
 void M_DrawAddons(void)
@@ -7755,8 +7822,6 @@ void M_DrawAddons(void)
 	m = numwadfiles-(mainwads+musicwads);
 
 	V_DrawCenteredMenuString(BASEVIDWIDTH/2, y+4, (majormods ? highlightflags : V_TRANSLUCENT), va("%ld ADD-ON%s LOADED", (long)m, (m == 1) ? "" : "S")); //+2 for music, sounds, +1 for bios.pk3
-	
-	DrawAddonInfo(); //SCS ADD
 }
 
 #undef addonsseperation

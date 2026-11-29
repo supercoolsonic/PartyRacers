@@ -114,7 +114,7 @@ static uint32_t K_DynamicItemOddsRace[NUMKARTRESULTS-1][2] =
 	{1, 2}, //pickpockethyu
 	{22, 4}, //yellowpogospring
 	{24, 3}, //timestone
-	{43, 1}, //bluepogospring
+	{0, 0}, //bluepogospring
 	{12, 2}, //normalshield
 	{25, 4}, //megachopper
 	{29, 5}, //armashield
@@ -165,7 +165,7 @@ static uint32_t K_DynamicItemOddsBattle[NUMKARTRESULTS-1][2] =
 	{10, 1}, // bubbleshield
 	{0, 0}, // flameshield
 	{0, 0}, // hyudoro
-	{0, 0}, // pogospring
+	{12, 2}, // pogospring
 	{0, 0}, // superring
 	{0, 0}, // kitchensink
 	{0, 0}, // droptarget
@@ -179,7 +179,7 @@ static uint32_t K_DynamicItemOddsBattle[NUMKARTRESULTS-1][2] =
 	{0, 0}, //pickpockethyu
 	{0, 0}, //yellowpogospring
 	{0, 0}, //timestone
-	{0, 0}, //bluepogospring
+	{14, 2}, //bluepogospring
 	{0, 0}, //normalshield
 	{0, 0}, //megachopper
 	{0, 0}, //armashield
@@ -295,7 +295,7 @@ static uint8_t K_KartLegacyBattleOdds[NUMKARTRESULTS-1][2] =
 	{ 1, 0 }, // Bubble Shield
 	{ 0, 0 }, // Flame Shield
 	{ 0, 0 }, // Hyudoro
-	{ 0, 0 }, // Pogo Spring
+	{ 2, 1 }, // Pogo Spring
 	{ 0, 0 }, // Super Ring
 	{ 0, 0 }, // Kitchen Sink
 	{ 0, 0 }, // Drop Target
@@ -309,7 +309,7 @@ static uint8_t K_KartLegacyBattleOdds[NUMKARTRESULTS-1][2] =
 	{ 0, 0 }, // Pickpocket Hyudoro
 	{ 0, 0 }, // Yellow Pogo Spring
 	{ 0, 0 }, // Time Stone
-	{ 0, 0 }, // Blue Pogo Spring
+	{ 1, 1 }, // Blue Pogo Spring
 	{ 0, 0 }, // Normal Shield
 	{ 0, 0 }, // Mega Chopper
 	{ 0, 0 }, // Armageddon Shield
