@@ -328,6 +328,9 @@ menuitem_t OPTIONS_Sound[] =
 
 	{IT_STRING | IT_CVAR, "Hear Tabbed-out", "Keep playing game audio when the window is out of focus (FOCUS LOST).",
 		NULL, srb2::itemaction(&cv_bgaudio), 0, 0},
+		
+	{IT_STRING | IT_CVAR, "Toggle Invinc/Grow Music", "Change if Invincibility/Grow music plays for you in-game.",			//SCS ADD
+		NULL, srb2::itemaction(&cv_toggle_invincgrowmusic), 0, 0},
 
 	{IT_SPACE | IT_NOTHING, NULL,  NULL,
 		NULL, {NULL}, 0, 0},

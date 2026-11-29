@@ -6274,7 +6274,8 @@ static void RR_handleRingCounterLogicMini(
 	int32_t splitflags = V_SNAPTOLEFT|V_SNAPTOBOTTOM;
 	const int32_t flipflag = 0;
 	const int32_t bailbarlength = 10;					//SCS ADD
-	int32_t bailbar = 0;															//SCS ADD
+	int32_t bailbar = 0;								//SCS ADD
+	uint8_t en[3];										//SCS ADD
 
 	if (gametypeinfoshown)
 	{
@@ -6480,6 +6481,30 @@ static void RR_handleRingCounterLogicMini(
 			}
 		}
 		
+		if (stplyr->eggmanslot != 0)																										//SCS ADD START
+		{
+			ringmap = R_GetTranslationColormap(TC_RAINBOW, SKINCOLOR_RUBY, GTC_CACHE);
+			
+			en[0] = ((abs(stplyr->eggmanslot) / 100));
+			en[1] = ((abs(stplyr->eggmanslot) / 10) % 100);
+			en[2] = (abs(stplyr->eggmanslot) % 10);
+			
+			//using srb2::Draw;
+			//Draw row = Draw(fr+15, fy-5).flags(V_HUDTRANS|V_SLIDEIN|splitflags).font(Draw::Font::kPing).colormap(ringmap);
+			//row.text("{:03}", stplyr->eggmanslot);
+
+			if (en[0] != 0)
+			{
+				V_DrawMappedPatch(fr+7, fy-8, V_HUDTRANS|V_SLIDEIN|splitflags, kp_ringdebtminussmall, ringmap);
+				V_DrawMappedPatch(fr+11, fy-8, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[PINGNUM_FONT].font[en[0]], ringmap);
+			}
+			else
+				V_DrawMappedPatch(fr+11, fy-8, V_HUDTRANS|V_SLIDEIN|splitflags, kp_ringdebtminussmall, ringmap);
+			
+			V_DrawMappedPatch(fr+15, fy-8, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[PINGNUM_FONT].font[en[1]], ringmap);
+			V_DrawMappedPatch(fr+19, fy-8, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[PINGNUM_FONT].font[en[2]], ringmap);
+		}																																	//SCS ADD END
+		
 		if (stplyr->inkblotchtimer >= 10 || (stplyr->inkblotchtimer && stplyr->inkblotchtimer < 10 && leveltime % 2 == 0))			//SCS ADD - want it to flicker when about to disappear
 		{
 			if (uselives)
@@ -6549,6 +6574,7 @@ static void K_drawRingCounter(dboolean gametypeinfoshown)
 	int8_t ringanim_realframe = stplyr->karthud[khud_ringframe];
 	int32_t splitflags = V_SNAPTOBOTTOM|V_SNAPTOLEFT|V_SPLITSCREEN;
 	uint8_t rn[2];
+	uint8_t en[3];																	//SCS ADD
 	int32_t ringflip = 0;
 	uint8_t *ringmap = NULL;
 	dboolean colorring = false;
@@ -6858,6 +6884,30 @@ static void K_drawRingCounter(dboolean gametypeinfoshown)
 				V_DrawMappedPatch(fr+15, fy, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[PINGNUM_FONT].font[rn[1]], ringmap);
 			}
 		}
+		
+		if (stplyr->eggmanslot != 0)																										//SCS ADD START
+		{
+			ringmap = R_GetTranslationColormap(TC_RAINBOW, SKINCOLOR_RUBY, GTC_CACHE);
+			
+			en[0] = ((abs(stplyr->eggmanslot) / 100));
+			en[1] = ((abs(stplyr->eggmanslot) / 10) % 100);
+			en[2] = (abs(stplyr->eggmanslot) % 10);
+			
+			//using srb2::Draw;
+			//Draw row = Draw(fr+15, fy-5).flags(V_HUDTRANS|V_SLIDEIN|splitflags).font(Draw::Font::kPing).colormap(ringmap);
+			//row.text("{:03}", stplyr->eggmanslot);
+
+			if (en[0] != 0)
+			{
+				V_DrawMappedPatch(fr+7, fy-5, V_HUDTRANS|V_SLIDEIN|splitflags, kp_ringdebtminussmall, ringmap);
+				V_DrawMappedPatch(fr+11, fy-5, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[PINGNUM_FONT].font[en[0]], ringmap);
+			}
+			else
+				V_DrawMappedPatch(fr+11, fy-5, V_HUDTRANS|V_SLIDEIN|splitflags, kp_ringdebtminussmall, ringmap);
+			
+			V_DrawMappedPatch(fr+15, fy-5, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[PINGNUM_FONT].font[en[1]], ringmap);
+			V_DrawMappedPatch(fr+19, fy-5, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[PINGNUM_FONT].font[en[2]], ringmap);
+		}																																	//SCS ADD END
 
 		// SPB ring lock
 		if (stplyr->pflags & PF_RINGLOCK)
@@ -7164,6 +7214,24 @@ static void K_drawRingCounter(dboolean gametypeinfoshown)
 				// V_DrawMappedPatch(LAPS_X+29, fy, V_HUDTRANS|V_SLIDEIN|splitflags, fontv[TALLNUM_FONT].font[rn[1]], ringmap);
 			}
 		}
+
+		if (stplyr->eggmanslot != 0)																										//SCS ADD START
+		{
+			ringmap = R_GetTranslationColormap(TC_RAINBOW, SKINCOLOR_RUBY, GTC_CACHE);
+			
+			V_DrawMappedPatch(RINGC_X+23-1, fy-12, ringcounterflags, kp_ringdebtminus, ringmap);
+
+			if (en[0] != 0)
+			{
+				Draw row = Draw(RINGC_X+23+6, fy-17).flags(ringcounterflags).font(Draw::Font::kThinTimer).colormap(ringmap);
+				row.text("{:03}", abs(stplyr->eggmanslot));
+			}
+			else
+			{
+				Draw row = Draw(RINGC_X+23+6, fy-17).flags(ringcounterflags).font(Draw::Font::kThinTimer).colormap(ringmap);
+				row.text("{:02}", abs(stplyr->eggmanslot));				
+			}
+		}																																	//SCS ADD END
 
 		// SPB ring lock
 		//if (stplyr->pflags & PF_RINGLOCK)

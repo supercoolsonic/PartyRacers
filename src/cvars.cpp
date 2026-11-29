@@ -788,6 +788,14 @@ consvar_t cv_toggle_itemspytype = Player("changeitemspytype", "overhead").values
 	{2, "portrait"}, 
 	{3, "none"}
 }).radio();
+
+consvar_t cv_toggle_invincgrowmusic = Player("invincgrowmusic", "Both").values({
+	{0, "Both"},
+	{1, "Invinc Only"}, 
+	{2, "Grow Only"}, 
+	{3, "Neither"}
+});
+
 //You can change how many and which garden top guidance arrows appear!
 consvar_t cv_toggle_gardentoparrows = Player("changegardentoarrowvisibility", "overhead").values({						//SCS ADD END
 	{1, "overhead"},

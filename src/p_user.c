@@ -804,12 +804,12 @@ void P_InvincGrowMusic(void)
 		}
 	}
 
-	if (invinc && !Music_Playing("invinc"))
+	if ((!cv_toggle_invincgrowmusic.value || cv_toggle_invincgrowmusic.value == 1) && invinc && !Music_Playing("invinc"))		//SCS EDIT
 	{
 		Music_Play("invinc");
 	}
 
-	if (grow && !Music_Playing("grow"))
+	if ((!cv_toggle_invincgrowmusic.value || cv_toggle_invincgrowmusic.value == 2) && grow && !Music_Playing("grow"))			//SCS EDIT
 	{
 		Music_Play("grow");
 	}
