@@ -4585,7 +4585,7 @@ static void P_RefreshItemCapsuleParts(mobj_t *mobj)
 	}
 	else if (mobj->thing_args[3] & TMICM_TIMEATTACK)
 		color = SKINCOLOR_SAPPHIRE;
-	else if (itemType == KITEM_SPB)
+	else if (itemType == KITEM_SPB && ((netgame && cv_toggle_randomcapsules_net.value != 2) || (!netgame && cv_randomizeitemcapsules.value != 2)))		//SCS EDIT - don't give it away as a SPB in hidden randomized capsules!
 		color = SKINCOLOR_JET;
 	else
 		color = SKINCOLOR_NONE;
@@ -7725,7 +7725,7 @@ static dboolean P_MobjRegularThink(mobj_t *mobj)
 				P_RefreshItemCapsuleParts(mobj);
 
 			// animate invincibility capsules
-			if (mobj->threshold == KITEM_INVINCIBILITY)
+			if (mobj->threshold == KITEM_INVINCIBILITY && ((netgame && cv_toggle_randomcapsules_net.value != 2) || (!netgame && cv_randomizeitemcapsules.value != 2)))		//SCS EDIT - don't animate the thing if it's hidden
 			{
 				mobj->color = K_RainbowColor(leveltime);
 				part->frame = FF_FULLBRIGHT|FF_PAPERSPRITE|K_GetInvincibilityItemFrame();
@@ -15167,8 +15167,8 @@ static dboolean P_SetupSpawnedMapThing(mapthing_t *mthing, mobj_t *mobj)
 		// Parameter = extra items (x5 for rings)
 		mobj->movecount += mthing->thing_args[1];
 		
-		if (!(gametyperules & GTR_SPHERES) && ((!netgame && !specialstageinfo.valid && cv_randomizeitemcapsules.value == 1)									 //SCS ADD START
-			|| (netgame && cv_toggle_randomcapsules_net.value == 1)) && mobj->threshold != KCAPSULE_RING && mobj->threshold != HYUCAPSULE_RING)
+		if (!(gametyperules & GTR_SPHERES) && ((!netgame && !specialstageinfo.valid && cv_randomizeitemcapsules.value)									 //SCS ADD START - randomized item capsules feature!
+			|| (netgame && cv_toggle_randomcapsules_net.value)) && mobj->threshold != KCAPSULE_RING && mobj->threshold != HYUCAPSULE_RING)
 		{
 			mobj->threshold = P_RandomRange(PR_ITEM_SPAWNER, 1, NUMKARTITEMS - 1);
 			

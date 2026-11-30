@@ -90,9 +90,10 @@ extern consvar_t cv_toggle_sparkling_signposts_net;
 extern consvar_t cv_toggle_combatufo_net;
 extern consvar_t cv_toggle_battleemeralds_net;
 extern consvar_t cv_toggle_combatspawntime_net;					
-extern consvar_t cv_toggle_invincgrowmusic;						//SCS ADD END
+extern consvar_t cv_toggle_invincgrowmusic;
+extern consvar_t cv_hidemonitoritems;
 extern consvar_t cv_toggle_randomcapsules_net;
-extern consvar_t cv_itemcapsulerespawntime_net;
+extern consvar_t cv_itemcapsulerespawntime_net;					//SCS ADD END
 extern consvar_t cv_thunderdome;
 extern consvar_t cv_teamplay;
 extern consvar_t cv_duel;

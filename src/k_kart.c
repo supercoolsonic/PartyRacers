@@ -6395,7 +6395,7 @@ void K_TakeBumpersFromPlayer(player_t *player, player_t *victim, uint8_t amount)
 
 void K_GivePointsToPlayer(player_t *player, player_t *victim, uint8_t amount)
 {
-	K_SpawnBattlePoints(player, victim, amount); // first just in case player score ends the game
+	K_SpawnBattlePoints(player, victim, (GetTotalInGameRacers() < 3 && amount > 1) ? (amount / 2) : amount); // first just in case player score ends the game		//SCS EDIT
 	P_AddPlayerScore(player, amount);
 }
 
@@ -19696,6 +19696,15 @@ void K_HandleDirectionalInfluence(player_t *player)
 
 void K_UpdateMobjItemOverlay(mobj_t *part, int8_t itemType, uint8_t itemCount)
 {
+	if (((part->type == MT_ITEMCAPSULE_PART && part->state == &states[S_ITEMICON])) 									//SCS ADD START - skip all the unique frames if we're truly randomizing everything
+		&& (itemType != KCAPSULE_RING && itemType != HYUCAPSULE_RING)
+		&& (!part->target || !part->target->target)	//don't obscure hyudoro capsules
+		&& (gametyperules & GTR_CIRCUIT) 
+		&& ((netgame && cv_toggle_randomcapsules_net.value == 2) || (!netgame && cv_randomizeitemcapsules.value == 2)))
+		goto PureRandom;
+	else if (part->type == MT_MONITOR_PART && cv_hidemonitoritems.value)	//we can also obscure monitor items in battle, if you want
+		goto PureRandom;																								//SCS ADD END
+	
 	switch (itemType)
 	{
 		case KITEM_ORBINAUT:
@@ -19769,6 +19778,12 @@ void K_UpdateMobjItemOverlay(mobj_t *part, int8_t itemType, uint8_t itemCount)
 			}
 			break;
 	}
+	
+	return;												//SCS ADD START
+	
+	PureRandom:
+		part->sprite = SPR_TLKP;
+		part->frame = FF_FULLBRIGHT|FF_PAPERSPRITE;		//SCS ADD END
 }
 
 void K_EggmanTransfer(player_t *source, player_t *victim)

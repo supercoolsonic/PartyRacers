@@ -773,7 +773,11 @@ consvar_t cv_toggle_ribbon_signposts = Player("signpostribbontoggle", "Yes").yes
 //Make the signpost of 1st place continue to sparkle after it lands if they achieved perfect EXP during the race?
 consvar_t cv_toggle_sparkling_signposts = Player("signpostsparkletoggle", "Yes").yes_no().radio();
 //Random item capsules? Chaos, anyone?
-consvar_t cv_randomizeitemcapsules = Player("randomitemcapsules", "No").yes_no().radio();
+consvar_t cv_randomizeitemcapsules = Player("randomitemcapsules", "No").values({
+	{0, "No"},
+	{1, "Yes (Visible)"}, 
+	{2, "Yes (Hidden)"}
+}).radio();
 //How long it'll take for item capsules to respawn in races
 consvar_t cv_itemcapsulerespawntime = Player("itemcapsulerespawn", "40").min_max(0, 99);
 //Show a meter on the side of your item roulette wheel that shows the length of the reel, and what index it's current at inside of it
@@ -1100,7 +1104,11 @@ void KartEliminateLast_OnChange(void);
 consvar_t cv_karteliminatelast = NetVar("eliminatelast", "Yes").yes_no().onchange(KartEliminateLast_OnChange);
 
 consvar_t cv_toggle_checkpointitemnum_net = UnsavedNetVar("numcheckpointsforitemboxesonline", "1").min_max(0, 99);	//SCS ADD START
-consvar_t cv_toggle_randomcapsules_net = UnsavedNetVar("randomizeitemcapsules", "No").yes_no();
+consvar_t cv_toggle_randomcapsules_net = UnsavedNetVar("randomizeitemcapsules", "No").values({
+	{0, "No"},
+	{1, "Yes (Visible)"}, 
+	{2, "Yes (Hidden)"}
+}).radio();
 consvar_t cv_itemcapsulerespawntime_net = UnsavedNetVar("netcaspulerespawn", "40").min_max(0, 99);
 consvar_t cv_toggle_multi_signposts_net = UnsavedNetVar("netsignpostnumtoggle", "1st").values({
 	{1, "1st"},
@@ -1119,7 +1127,8 @@ consvar_t cv_toggle_sparkling_signposts_net = UnsavedNetVar("netsignpostsparklet
 
 consvar_t cv_toggle_combatufo_net = UnsavedNetVar("nettogglecombatufo", "Yes").yes_no();
 consvar_t cv_toggle_battleemeralds_net = UnsavedNetVar("nettoggleemeralds", "Yes").yes_no();
-consvar_t cv_toggle_combatspawntime_net = UnsavedNetVar("nettogglecombatspawntime", "15").min_max(0, 99);			//SCS AND END
+consvar_t cv_toggle_combatspawntime_net = UnsavedNetVar("nettogglecombatspawntime", "15").min_max(0, 99);
+consvar_t cv_hidemonitoritems = UnsavedNetVar("hidebattlemonitoritems", "No").yes_no();							//SCS AND END 
 
 void KartEncore_OnChange(void);
 consvar_t cv_kartencore = UnsavedNetVar("encore", "Auto").values({{-1, "Auto"}, {0, "Off"}, {1, "On"}}).onchange_noinit(KartEncore_OnChange);

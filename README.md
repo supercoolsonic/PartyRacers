@@ -14,7 +14,7 @@ Updated for version 2.4.
 
 ## Features
 
--22 new items, original and returning from Xitem mods from SRB2Kart.
+-23 new items, original and returning from Xitem mods from SRB2Kart.
 
 
 <img src="./party/readme/DRPR_CheckerDemo_New.gif" width="500">
@@ -51,8 +51,8 @@ Updated for version 2.4.
 There's a lot more... Check out the changelog included with the assets for a full list, along with descriptions and tips on how to use the new items!
 
 ## Disclaimers
-* Online is largely untested. Any issues can be reported here, and anyone willing to assist with issues regarding it are welcome to share their findings and/or solutions. Netcoding isn't my strongest area of expertise.
-* Battle mode is also largely untested, as a direct result.
+* Online has been tested a fair bit. On the 16-player-limit branch, it should be as stable as the vanilla game!
+* Battle mode has also been decently tested, although it features fewer new additions than Race mode does.
 
 ## How To Use
 
@@ -123,3 +123,8 @@ Original Expanded Signposts mode here: https://mb.srb2.org/addons/expanded-signp
 
 
 Icedus, Sol, and Slicer sprites by Sieggy. Model render by AboAlrokDawn.
+
+Swap Sticker concept by Sieggy and Javi, HUD sprites by Javi, track sprites by me.
+
+
+Help with getting 32-player online stable: Pura/mileswolfgang

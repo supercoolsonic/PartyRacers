@@ -530,6 +530,9 @@ void P_AddPlayerScore(player_t *player, int32_t amount)
 	{
 		return;
 	}
+	
+	if (GetTotalInGameRacers() < 3 && amount > 1)		//SCS ADD - lower duel point gain
+		amount /= 2;
 
 	const dboolean teams = G_GametypeHasTeams();
 

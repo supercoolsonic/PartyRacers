@@ -439,7 +439,7 @@ dboolean P_DoSpring(mobj_t *spring, mobj_t *object)
 			{	
 				object->eflags &= ~MFE_SPRUNG; // needed to permit the following
 				
-				if ((gametyperules & GTR_SPHERES) || spring->type == MT_YOGOSPRING)																	//SCS ADD
+				if (((spring->type == MT_POGOSPRING || spring->type == MT_BOGOSPRING) && (gametyperules & GTR_SPHERES)) || spring->type == MT_YOGOSPRING)			//SCS ADD
 					K_DoYellowPogoSpring(object, -vertispeed, 0); // negative so momz isn't modified
 				else
 					K_DoPogoSpring(object, -vertispeed, 0); // negative so momz isn't modified

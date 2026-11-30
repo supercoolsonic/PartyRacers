@@ -143,6 +143,9 @@ menuitem_t OPTIONS_PartyGameplay[] =								//SCS ADD START
 		
 	{IT_STRING | IT_CVAR, "Combat UFO Spawn Time", "How much time needs to pass before a new Combat UFO spawns once one is destroyed.",
 		NULL, {.cvar = &cv_toggle_combatspawntime_net}, 0, 0},
+		
+	{IT_STRING | IT_CVAR, "Hide Monitor Items", "Should Battle Monitors show a '?' instead of whatever items it contains on its screens?",
+		NULL, {.cvar = &cv_hidemonitoritems}, 0, 0},
 
 	{IT_STRING | IT_SUBMENU, "Battle Powerup Toggles", "Change which powerups can appear from Combat UFOs.",
 		NULL, {.submenu = &OPTIONS_GameplayPowerupsDef}, 0, 0},		
