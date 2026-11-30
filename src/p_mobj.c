@@ -15177,37 +15177,6 @@ static dboolean P_SetupSpawnedMapThing(mapthing_t *mthing, mobj_t *mobj)
 	
 			switch (mobj->threshold)
 			{
-				case KITEM_SNEAKER:
-				case KITEM_EGGMAN:
-				case KITEM_MINE:
-				case KITEM_LANDMINE:
-				case KITEM_HYUDORO:
-				case KITEM_KITCHENSINK:
-				case KITEM_GACHABOM:
-				case KITEM_MEGACHOPPER:
-					randitemamtmax = 3;
-				break;
-				case KITEM_ROCKETSNEAKER:
-				case KITEM_INVINCIBILITY:
-				case KITEM_GROW:
-				case KITEM_POGOSPRING:
-				case KITEM_STONESHOE:
-				case KITEM_TOXOMISTER:
-				case KITEM_WRECKINGBALL:
-				case KITEM_YOGOSPRING:
-				case KITEM_RINGGUN:
-				case KITEM_BUTLERHYU:
-					randitemamtmax = 2;
-				break;
-				case KITEM_ORBINAUT:
-				case KITEM_JAWZ:
-				case KITEM_DROPTARGET:
-				case KITEM_PRESSUREMINE:
-				case KITEM_OCTUS:
-				case KITEM_ICEDUS:
-				case KITEM_SOL:
-					randitemamtmax = 4;
-				break;
 				case KITEM_SPB:
 				case KITEM_SHRINK:
 				case KITEM_LIGHTNINGSHIELD:
@@ -15224,6 +15193,39 @@ static dboolean P_SetupSpawnedMapThing(mapthing_t *mthing, mobj_t *mobj)
 				case KITEM_SLICER:
 				case KITEM_RINGCAPBONUS:
 					randitemamtmax = 1;
+				break;
+				case KITEM_ROCKETSNEAKER:
+				case KITEM_INVINCIBILITY:
+				case KITEM_GROW:
+				case KITEM_POGOSPRING:
+				case KITEM_STONESHOE:
+				case KITEM_TOXOMISTER:
+				case KITEM_WRECKINGBALL:
+				case KITEM_YOGOSPRING:
+				case KITEM_RINGGUN:
+				case KITEM_BUTLERHYU:
+					randitemamtmax = 2;
+				break;
+				case KITEM_SNEAKER:
+				case KITEM_EGGMAN:
+				case KITEM_MINE:
+				case KITEM_LANDMINE:
+				case KITEM_HYUDORO:
+				case KITEM_KITCHENSINK:
+				case KITEM_GACHABOM:
+				case KITEM_MEGACHOPPER:
+					randitemamtmax = 3;
+				break;
+				case KITEM_JAWZ:
+				case KITEM_DROPTARGET:
+				case KITEM_PRESSUREMINE:
+				case KITEM_OCTUS:
+					randitemamtmax = 4;
+				break;
+				case KITEM_ORBINAUT:
+				case KITEM_ICEDUS:
+				case KITEM_SOL:
+					randitemamtmax = 8;
 				break;
 				default:
 					randitemamtmax = 10;
