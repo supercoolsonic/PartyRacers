@@ -801,12 +801,15 @@ consvar_t cv_toggle_invincgrowmusic = Player("invincgrowmusic", "Both").values({
 });
 
 //You can change how many and which garden top guidance arrows appear!
-consvar_t cv_toggle_gardentoparrows = Player("changegardentoarrowvisibility", "overhead").values({						//SCS ADD END
+consvar_t cv_toggle_gardentoparrows = Player("changegardentoarrowvisibility", "overhead").values({
 	{1, "overhead"},
 	{2, "floor"}, 
 	{3, "both"}, 
 	{4, "none"}
 }).radio();
+
+//Should all CPUs added be a rival-level bot?
+consvar_t cv_allrivalbots = UnsavedNetVar("botsareallrivals", "No").yes_no();									//SCS ADD END
 
 
 

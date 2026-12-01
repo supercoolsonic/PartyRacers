@@ -2154,7 +2154,7 @@ void K_UpdateBotGameplayVars(player_t *player)
 	if (cv_levelskull.value)
 		player->botvars.difficulty = MAXBOTDIFFICULTY;
 
-	if (K_InRaceDuel())
+	if (K_InRaceDuel() || cv_allrivalbots.value)		//SCS EDIT
 		player->botvars.rival = true;
 	else if (grandprixinfo.gp != true)
 		player->botvars.rival = false;

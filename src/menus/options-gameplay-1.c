@@ -105,6 +105,9 @@ menuitem_t OPTIONS_PartyGameplay[] =								//SCS ADD START
 	{IT_STRING | IT_CVAR, "Checkpoint Items Number", "How many checkpoints are needed in a race to make item boxes appear?",
 		NULL, {.cvar = &cv_toggle_checkpointitemnum_net}, 0, 0},
 		
+	{IT_STRING | IT_CVAR, "All Rivals Mode", "Should every CPU Player be at Rival-level, no matter the Gear Speed?",
+		NULL, {.cvar = &cv_allrivalbots}, 0, 0},
+		
 	{IT_HEADER, "Capsules...", NULL,
 		NULL, {NULL}, 0, 0},
 		
