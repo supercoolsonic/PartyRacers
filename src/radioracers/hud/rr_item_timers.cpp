@@ -197,7 +197,7 @@ std::vector<ItemTimer> getTimers(void) {
 	
     // Stacked Boosts
     timers.push_back({											//SCS ADD
-        int32_t(stplyr->numboosts*10), 
+        int32_t(stplyr->numboosts*TICRATE), 
         stackedboost_patches[leveltime % stackedboost_patches.size()],
         0.4,
         {6, 7}
