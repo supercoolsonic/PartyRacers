@@ -562,9 +562,9 @@ consvar_t cv_hudfeed_show_faults = Player("hudfeed_show_faults", "Yes").yes_no()
 consvar_t cv_hudfeed_show_grades = Player("hudfeed_show_grades", "Yes").yes_no().radio();
 consvar_t cv_hudfeed_show_snipes = Player("hudfeed_show_snipes", "Yes").yes_no().radio();
 consvar_t cv_hudfeed_show_amps = Player("hudfeed_show_amps", "Yes").yes_no().radio();
-consvar_t cv_hudfeed_toggle_shrink = Player("hudfeed_toggle_shrink", "Yes").yes_no().radio();			//SCS ADD
-consvar_t cv_hudfeed_toggle_spring = Player("hudfeed_toggle_spring", "No").yes_no().radio();			//SCS ADD
-consvar_t cv_hudfeed_toggle_ringsting = Player("hudfeed_toggle_ringsting", "No").yes_no().radio();		//SCS ADD
+consvar_t cv_hudfeed_toggle_shrink = Player("hudfeed_toggle_shrink", "Yes").yes_no().radio();			//SCS ADD START
+consvar_t cv_hudfeed_toggle_spring = Player("hudfeed_toggle_spring", "No").yes_no().radio();
+consvar_t cv_hudfeed_toggle_ringsting = Player("hudfeed_toggle_ringsting", "No").yes_no().radio();		//SCS ADD END
 consvar_t cv_hudfeed_position = Player("hudfeedposition", "Top-Middle").values({
 	{0, "Default"},
 	{1, "Top-Middle"},
@@ -777,6 +777,14 @@ consvar_t cv_randomizeitemcapsules = Player("randomitemcapsules", "No").values({
 	{0, "No"},
 	{1, "Yes (Visible)"}, 
 	{2, "Yes (Hidden)"}
+}).radio();
+//Random item capsules frequency
+consvar_t cv_randomitemcapsulechance = Player("randitemcapchance", "Always").values({
+	{100, "Always"},
+	{75, "Very Often"}, 
+	{50, "Often"},
+	{25, "Sometimes"},
+	{10, "Rarely"}
 }).radio();
 //How long it'll take for item capsules to respawn in races
 consvar_t cv_itemcapsulerespawntime = Player("itemcapsulerespawn", "40").min_max(0, 99);
@@ -1111,6 +1119,13 @@ consvar_t cv_toggle_randomcapsules_net = UnsavedNetVar("randomizeitemcapsules", 
 	{0, "No"},
 	{1, "Yes (Visible)"}, 
 	{2, "Yes (Hidden)"}
+}).radio();
+consvar_t cv_randomitemcapsulechance_net = UnsavedNetVar("netranditemcapchance", "Always").values({
+	{100, "Always"},
+	{75, "Very Often"}, 
+	{50, "Often"},
+	{25, "Sometimes"},
+	{10, "Rarely"}
 }).radio();
 consvar_t cv_itemcapsulerespawntime_net = UnsavedNetVar("netcaspulerespawn", "40").min_max(0, 99);
 consvar_t cv_toggle_multi_signposts_net = UnsavedNetVar("netsignpostnumtoggle", "1st").values({

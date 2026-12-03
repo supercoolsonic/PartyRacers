@@ -4660,6 +4660,9 @@ static void P_RefreshItemCapsuleParts(mobj_t *mobj)
 				break;
 		}
 	}
+	
+	if ((netgame && cv_toggle_randomcapsules_net.value == 2) || (!netgame && cv_randomizeitemcapsules.value == 2))	//SCS ADD - Let's also hide the amount each randomized capsule has when obscuring the contents so it feels TRULY random
+		count = 0;
 
 	while (count > 0)
 	{
@@ -15141,6 +15144,7 @@ static dboolean P_SetupSpawnedMapThing(mapthing_t *mthing, mobj_t *mobj)
 	case MT_ITEMCAPSULE:
 	{
 		int8_t randitemamtmax = 1;
+		dboolean shouldrandomize = false;
 		
 		// we have to adjust for reverse gravity early so that the below grounded checks work
 		if (mthing->options & MTF_OBJECTFLIP)
@@ -15166,73 +15170,78 @@ static dboolean P_SetupSpawnedMapThing(mapthing_t *mthing, mobj_t *mobj)
 
 		// Parameter = extra items (x5 for rings)
 		mobj->movecount += mthing->thing_args[1];
-		
+	
 		if (!(gametyperules & GTR_SPHERES) && ((!netgame && !specialstageinfo.valid && cv_randomizeitemcapsules.value)									 //SCS ADD START - randomized item capsules feature!
 			|| (netgame && cv_toggle_randomcapsules_net.value)) && mobj->threshold != KCAPSULE_RING && mobj->threshold != HYUCAPSULE_RING)
 		{
-			mobj->threshold = P_RandomRange(PR_ITEM_SPAWNER, 1, NUMKARTITEMS - 1);
+			shouldrandomize = (P_RandomRange(PR_ITEM_SPAWNER, 1, 100) <= (netgame ? cv_randomitemcapsulechance_net.value : cv_randomitemcapsulechance.value));
 			
-			if (!K_ItemEnabled(mobj->threshold) || mobj->threshold == KITEM_BOGOSPRING || mobj->threshold == KITEM_PLAYERSWAP)		//No bogos, swaps, or disabled items
-				mobj->threshold = KITEM_SUPERRING;
-	
-			switch (mobj->threshold)
+			if (shouldrandomize)
 			{
-				case KITEM_SPB:
-				case KITEM_SHRINK:
-				case KITEM_LIGHTNINGSHIELD:
-				case KITEM_BUBBLESHIELD:
-				case KITEM_FLAMESHIELD:
-				case KITEM_GARDENTOP:
-				case KITEM_SUPERJACKPOT:
-				case KITEM_MASTEREMERALD:
-				case KITEM_TIMESTONE:
-				case KITEM_BOGOSPRING:
-				case KITEM_NORMALSHIELD:
-				case KITEM_ARMASHIELD:
-				case KITEM_CHAMBLASTER:
-				case KITEM_SLICER:
-				case KITEM_RINGCAPBONUS:
-					randitemamtmax = 1;
-				break;
-				case KITEM_ROCKETSNEAKER:
-				case KITEM_INVINCIBILITY:
-				case KITEM_GROW:
-				case KITEM_POGOSPRING:
-				case KITEM_STONESHOE:
-				case KITEM_TOXOMISTER:
-				case KITEM_WRECKINGBALL:
-				case KITEM_YOGOSPRING:
-				case KITEM_RINGGUN:
-				case KITEM_BUTLERHYU:
-					randitemamtmax = 2;
-				break;
-				case KITEM_SNEAKER:
-				case KITEM_EGGMAN:
-				case KITEM_MINE:
-				case KITEM_LANDMINE:
-				case KITEM_HYUDORO:
-				case KITEM_KITCHENSINK:
-				case KITEM_GACHABOM:
-				case KITEM_MEGACHOPPER:
-					randitemamtmax = 3;
-				break;
-				case KITEM_JAWZ:
-				case KITEM_DROPTARGET:
-				case KITEM_PRESSUREMINE:
-				case KITEM_OCTUS:
-					randitemamtmax = 4;
-				break;
-				case KITEM_ORBINAUT:
-				case KITEM_ICEDUS:
-				case KITEM_SOL:
-					randitemamtmax = 8;
-				break;
-				default:
-					randitemamtmax = 10;
-				break;
+				mobj->threshold = P_RandomRange(PR_ITEM_SPAWNER, 1, NUMKARTITEMS - 1);
+				
+				if (!K_ItemEnabled(mobj->threshold) || mobj->threshold == KITEM_BOGOSPRING || mobj->threshold == KITEM_PLAYERSWAP)		//No bogos, swaps, or disabled items
+					mobj->threshold = KITEM_SUPERRING;
+		
+				switch (mobj->threshold)
+				{
+					case KITEM_SPB:
+					case KITEM_SHRINK:
+					case KITEM_LIGHTNINGSHIELD:
+					case KITEM_BUBBLESHIELD:
+					case KITEM_FLAMESHIELD:
+					case KITEM_GARDENTOP:
+					case KITEM_SUPERJACKPOT:
+					case KITEM_MASTEREMERALD:
+					case KITEM_TIMESTONE:
+					case KITEM_BOGOSPRING:
+					case KITEM_NORMALSHIELD:
+					case KITEM_ARMASHIELD:
+					case KITEM_CHAMBLASTER:
+					case KITEM_SLICER:
+					case KITEM_RINGCAPBONUS:
+						randitemamtmax = 1;
+					break;
+					case KITEM_ROCKETSNEAKER:
+					case KITEM_INVINCIBILITY:
+					case KITEM_GROW:
+					case KITEM_POGOSPRING:
+					case KITEM_STONESHOE:
+					case KITEM_TOXOMISTER:
+					case KITEM_WRECKINGBALL:
+					case KITEM_YOGOSPRING:
+					case KITEM_RINGGUN:
+					case KITEM_BUTLERHYU:
+						randitemamtmax = 2;
+					break;
+					case KITEM_SNEAKER:
+					case KITEM_EGGMAN:
+					case KITEM_MINE:
+					case KITEM_LANDMINE:
+					case KITEM_HYUDORO:
+					case KITEM_KITCHENSINK:
+					case KITEM_GACHABOM:
+					case KITEM_MEGACHOPPER:
+						randitemamtmax = 3;
+					break;
+					case KITEM_JAWZ:
+					case KITEM_DROPTARGET:
+					case KITEM_PRESSUREMINE:
+					case KITEM_OCTUS:
+						randitemamtmax = 4;
+					break;
+					case KITEM_ORBINAUT:
+					case KITEM_ICEDUS:
+					case KITEM_SOL:
+						randitemamtmax = 8;
+					break;
+					default:
+						randitemamtmax = 10;
+					break;
+				}
+				
+				mobj->movecount = P_RandomChance(PR_ITEM_SPAWNER, FRACUNIT/3) ? 1 : P_RandomKey(PR_ITEM_SPAWNER, randitemamtmax) + 1;
 			}
-			
-			mobj->movecount = P_RandomChance(PR_ITEM_SPAWNER, FRACUNIT/3) ? 1 : P_RandomKey(PR_ITEM_SPAWNER, randitemamtmax) + 1;
 		}																																					//SCS ADD END
 
 		// Ambush = double size (grounded) / half size (aerial)

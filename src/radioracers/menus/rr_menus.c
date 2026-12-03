@@ -513,13 +513,16 @@ static menuitem_t OPTIONS_RadioRacersFun2[] =														//SCS ADD
 	{IT_STRING | IT_CVAR, "Randomized Item Capsules", "Item (Not Ring) Capsules in races will have randomized content. \x82(Offline only.)",
 		NULL, {.cvar = &cv_randomizeitemcapsules}, 0, 0},
 		
+	{IT_STRING | IT_CVAR, "Randomize Chance", "How often randomized Item Capsules will randomize. \x82(Offline only.)",
+		NULL, {.cvar = &cv_randomitemcapsulechance}, 0, 0},
+		
 	{IT_STRING | IT_CVAR, "Item Capsule Respawn Time", "How long Item (Not Ring) Capsules take to respawn in races. \x82(Offline only.)",
 		NULL, {.cvar = &cv_itemcapsulerespawntime}, 0, 0},
 		
 };
 
 static menu_t OPTIONS_RadioRacersFunDef2 = {
-	sizeof (OPTIONS_RadioRacersFun2) / sizeof (menuitem_t),		//SCS NOTE - hunting divide by 0 crash
+	sizeof (OPTIONS_RadioRacersFun2) / sizeof (menuitem_t),
 	&OPTIONS_RadioRacersMenuDef,
 	0,
 	OPTIONS_RadioRacersFun2,

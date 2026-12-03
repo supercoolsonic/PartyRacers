@@ -93,6 +93,7 @@ extern consvar_t cv_toggle_combatspawntime_net;
 extern consvar_t cv_toggle_invincgrowmusic;
 extern consvar_t cv_hidemonitoritems;
 extern consvar_t cv_toggle_randomcapsules_net;
+extern consvar_t cv_randomitemcapsulechance_net;
 extern consvar_t cv_itemcapsulerespawntime_net;
 extern consvar_t cv_allrivalbots;					//SCS ADD END
 extern consvar_t cv_thunderdome;
