@@ -116,6 +116,9 @@ menuitem_t OPTIONS_PartyGameplay[] =								//SCS ADD START
 		
 	{IT_STRING | IT_CVAR, "Item Capsule Respawn", "How long it takes item (not ring) capsules to respawn.",
 		NULL, {.cvar = &cv_itemcapsulerespawntime_net}, 0, 0},
+		
+	{IT_STRING | IT_CVAR, "Randomize Chance", "How often randomized Item Capsules will randomize.",
+		NULL, {.cvar = &cv_randomitemcapsulechance_net}, 0, 0},
 
 	{IT_HEADER, "Signposts...", NULL,
 		NULL, {NULL}, 0, 0},
