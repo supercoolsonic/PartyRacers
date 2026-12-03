@@ -4661,7 +4661,8 @@ static void P_RefreshItemCapsuleParts(mobj_t *mobj)
 		}
 	}
 	
-	if ((netgame && cv_toggle_randomcapsules_net.value == 2) || (!netgame && cv_randomizeitemcapsules.value == 2))	//SCS ADD - Let's also hide the amount each randomized capsule has when obscuring the contents so it feels TRULY random
+	if ((itemType != KCAPSULE_RING && itemType != HYUCAPSULE_RING)
+		&& ((netgame && cv_toggle_randomcapsules_net.value == 2) || (!netgame && cv_randomizeitemcapsules.value == 2)))	//SCS ADD - Let's also hide the amount each randomized capsule has when obscuring the contents so it feels TRULY random
 		count = 0;
 
 	while (count > 0)
