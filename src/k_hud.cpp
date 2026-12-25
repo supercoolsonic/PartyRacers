@@ -7048,16 +7048,16 @@ static void K_drawRingCounter(dboolean gametypeinfoshown)
 				}
 			}
 		}
-
+		
 		if (stplyr->masteremeraldinvincibility && stplyr->orbitmasteremerald == NULL)			//SCS ADD  Display the emeralds once the Master Emerald is done orbiting us
 		{
-			V_DrawMappedPatch(RINGC_X-10, fy-22, V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[0], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_WHITE), GTC_CACHE));	
-			V_DrawMappedPatch(RINGC_X-10, fy-22, V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[1], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_RUBY), GTC_CACHE));	
-			V_DrawMappedPatch(RINGC_X-10, fy-22, V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[2], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_YELLOW), GTC_CACHE));	
-			V_DrawMappedPatch(RINGC_X-10, fy-22, V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[3], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_GREEN), GTC_CACHE));	
-			V_DrawMappedPatch(RINGC_X-10, fy-22, V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[4], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_AQUAMARINE), GTC_CACHE));	
-			V_DrawMappedPatch(RINGC_X-10, fy-22, V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[5], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_BLUE), GTC_CACHE));	
-			V_DrawMappedPatch(RINGC_X-10, fy-22, V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[6], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_PURPLE), GTC_CACHE));		
+			V_DrawMappedPatch(RINGC_X-10, ((R_GetViewNumber() & 1) ? fy+78 : fy-22), V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[0], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_WHITE), GTC_CACHE));	
+			V_DrawMappedPatch(RINGC_X-10, ((R_GetViewNumber() & 1) ? fy+78 : fy-22), V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[1], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_RUBY), GTC_CACHE));	
+			V_DrawMappedPatch(RINGC_X-10, ((R_GetViewNumber() & 1) ? fy+78 : fy-22), V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[2], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_YELLOW), GTC_CACHE));	
+			V_DrawMappedPatch(RINGC_X-10, ((R_GetViewNumber() & 1) ? fy+78 : fy-22), V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[3], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_GREEN), GTC_CACHE));	
+			V_DrawMappedPatch(RINGC_X-10, ((R_GetViewNumber() & 1) ? fy+78 : fy-22), V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[4], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_AQUAMARINE), GTC_CACHE));	
+			V_DrawMappedPatch(RINGC_X-10, ((R_GetViewNumber() & 1) ? fy+78 : fy-22), V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[5], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_BLUE), GTC_CACHE));	
+			V_DrawMappedPatch(RINGC_X-10, ((R_GetViewNumber() & 1) ? fy+78 : fy-22), V_HUDTRANS|V_SLIDEIN, kp_ringemeralds[6], R_GetTranslationColormap(TC_RAINBOW, static_cast<skincolornum_t>(SKINCOLOR_PURPLE), GTC_CACHE));		
 		}
 		
 		int32_t hr = stplyr->hudrings;
