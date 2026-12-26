@@ -3508,7 +3508,7 @@ void A_AttractChase(mobj_t *actor)
 	if (actor->flags2 & MF2_NIGHTSPULL || !actor->health)
 		return;
 
-	if (actor->extravalue1 && actor->type != MT_EMERALD) // SRB2Kart
+	if (actor && actor->extravalue1 && actor->type != MT_EMERALD) // SRB2Kart		//SCS EDIT - validate the actor
 	{
 		// Screwed this up for staffghosts, so have a mess.
 		// 1. Insta-Whip's extended punish window used to delete flingrings off you while they were attracting
@@ -3637,7 +3637,7 @@ void A_AttractChase(mobj_t *actor)
 				P_RemoveMobj(actor);
 				return;
 			}
-			else
+			else if (actor->target)		//SCS EDIT - validate the target here
 			{
 				fixed_t dist = (4*actor->target->scale) * (16 - actor->extravalue1);
 
